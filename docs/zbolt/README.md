@@ -9,6 +9,7 @@ Z-Bolt. Все они лежат в `klippy/extras/` и приезжают на 
 | Дополнительные Z-датчики на головах | `named_probe.py` | [named_probe.md](named_probe.md) | `S800` |
 | Сегментный стол и камера | `multiplex_heater.py`, `multiplex_heater_segment.py` | [multiplex_heater.md](multiplex_heater.md) | `S800` |
 | Тулченджер двухголовых принтеров | `zbolt_toolchanger.py`, `zbolt_toolchanger_tool.py` | `zbolt_toolchanger.md` | `TCH-extra` |
+| Чистка сопла о силиконовую полоску | `nozzle_clean.py` | [nozzle_clean.md](nozzle_clean.md) | `Z-BoltUI3.1` |
 
 Расширения обкатываются по отдельным веткам и сливаются в `Z-BoltUI3.1`
 после проверки на реальных машинах, поэтому часть файлов из таблицы может

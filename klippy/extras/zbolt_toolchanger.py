@@ -235,6 +235,11 @@ class ToolchangerTool:
         return offsets
 
     def get_status(self, eventtime=None):
+        # Without exit_xy the "exit" point is the dock safe point.
+        if self.exit_xy is not None:
+            exit_x, exit_y = self.exit_xy
+        else:
+            exit_x, exit_y = self.safe_xy
         return {
             'name': self.name,
             'tool_number': self.number,
@@ -245,6 +250,7 @@ class ToolchangerTool:
             'unpark_x': self.unpark_xy[0], 'unpark_y': self.unpark_xy[1],
             'safe_x': self.safe_xy[0], 'safe_y': self.safe_xy[1],
             'load_x': self.load_xy[0], 'load_y': self.load_xy[1],
+            'exit_x': exit_x, 'exit_y': exit_y,
         }
 
 
@@ -322,6 +328,13 @@ class ZBoltToolchanger:
         # machine again.
         self.service_mode_variable = config.get('service_mode_variable',
                                                 'service_mode')
+        # Master switch for the [nozzle_clean tN] cleaning on park.  The
+        # config is the only persistent source; TOOLCHANGER_NOZZLE_CLEAN
+        # ENABLE=0|1 flips it in memory until the next restart.  A single
+        # head can also be excluded with "on_park: False" in its own
+        # [nozzle_clean tN] section.
+        self.nozzle_clean_enabled = config.getboolean('nozzle_clean_on_park',
+                                                      True)
         # Hooks that wrapped the old T0/T1 macros on some machines
         # (for example UNSKEW ... SKEW around a tool change).
         self.before_change_template = None
@@ -375,7 +388,7 @@ class ZBoltToolchanger:
         for name in ('SELECT', 'PARK', 'PICKUP', 'HOME', 'STATUS',
                      'QUERY_SENSORS', 'SET_STATE', 'RELEASE', 'COUPLE',
                      'CALIBRATE_OFFSET', 'SERVICE_MODE', 'GOTO', 'SET_DOCK',
-                     'SAVE_ADJUST', 'WIPE'):
+                     'SAVE_ADJUST', 'WIPE', 'NOZZLE_CLEAN'):
             command = 'TOOLCHANGER_%s' % (name,)
             handler = getattr(self, 'cmd_%s' % (command,))
             helptext = getattr(self, 'cmd_%s_help' % (command,))
@@ -830,12 +843,17 @@ class ZBoltToolchanger:
             self._move_rel(dy=-tool.release_jerk, speed=self.travel_speed)
 
     def _template_context(self, tool):
+        if tool.exit_xy is not None:
+            exit_x, exit_y = tool.exit_xy
+        else:
+            exit_x, exit_y = tool.safe_xy
         context = self.gcode_macro.create_template_context()
         context.update({
             'park_x': tool.park_xy[0], 'park_y': tool.park_xy[1],
             'unpark_x': tool.unpark_xy[0], 'unpark_y': tool.unpark_xy[1],
             'safe_x': tool.safe_xy[0], 'safe_y': tool.safe_xy[1],
             'load_x': tool.load_xy[0], 'load_y': tool.load_xy[1],
+            'exit_x': exit_x, 'exit_y': exit_y,
             'tool_number': tool.number,
             'fast': self.travel_speed * 60.,
             'slow': self.dock_speed * 60.,
@@ -844,7 +862,19 @@ class ZBoltToolchanger:
         return context
 
     def _wipe_dock(self, tool):
-        """Park wipe against the dock wiper (wipe_moves from safe_xy)."""
+        """Park wipe.  A [nozzle_clean t<n>] section, when present and not
+        switched off (TOOLCHANGER_NOZZLE_CLEAN), replaces wipe_moves (strip
+        in the waste container, see nozzle_clean.py); otherwise the old
+        wipe_moves from safe_xy run as before."""
+        cleaner = None
+        if self.is_nozzle_clean_enabled():
+            cleaner = self.printer.lookup_object('nozzle_clean t%d'
+                                                 % (tool.number,), None)
+            if cleaner is not None and not getattr(cleaner, 'on_park', True):
+                cleaner = None
+        if cleaner is not None:
+            cleaner.clean()
+            return
         for dx, dy in tool.wipe_moves:
             self._move(tool.safe_xy[0] + dx, tool.safe_xy[1] + dy,
                        self.travel_speed)
@@ -1031,6 +1061,9 @@ class ZBoltToolchanger:
         if isinstance(value, str):
             return value.strip().lower() in ('1', 'true', 'yes', 'on')
         return bool(value)
+
+    def is_nozzle_clean_enabled(self):
+        return bool(self.nozzle_clean_enabled)
 
     def _activate_extruder(self, tool):
         toolhead = self.printer.lookup_object('toolhead')
@@ -1309,6 +1342,24 @@ class ZBoltToolchanger:
     def cmd_TOOLCHANGER_SAVE_ADJUST(self, gcmd):
         self._capture_babystep()
 
+    cmd_TOOLCHANGER_NOZZLE_CLEAN_help = (
+        "Чистка сопла при парковке ([nozzle_clean tN]) вкл/выкл до "
+        "перезапуска: ENABLE=1|0, без параметра — показать. Постоянно — "
+        "nozzle_clean_on_park в [zbolt_toolchanger]. Выкл — парковка едет "
+        "wipe_moves")
+    def cmd_TOOLCHANGER_NOZZLE_CLEAN(self, gcmd):
+        enable = gcmd.get_int('ENABLE', None)
+        if enable is None:
+            self._respond("Чистка сопла при парковке %s"
+                          % ("включена" if self.is_nozzle_clean_enabled()
+                             else "выключена"))
+            return
+        self.nozzle_clean_enabled = bool(enable)
+        self._respond("Чистка сопла при парковке %s до перезапуска; "
+                      "постоянно — nozzle_clean_on_park в конфиге"
+                      % ("включена" if enable else
+                         "выключена, парковка использует wipe_moves"))
+
     cmd_TOOLCHANGER_SERVICE_MODE_help = (
         "Сервисный режим настройки: ENABLE=1|0, без параметра — показать")
     def cmd_TOOLCHANGER_SERVICE_MODE(self, gcmd):
@@ -1465,6 +1516,7 @@ class ZBoltToolchanger:
             'fault': self.fault or '',
             'phase': self.phase,
             'service_mode': self.is_service_mode(),
+            'nozzle_clean_on_park': self.is_nozzle_clean_enabled(),
             'active_tool': self.active_tool,
             'slider_occupied': self._slider_occupied(),
             # String keys keep the status JSON-safe for Moonraker and give

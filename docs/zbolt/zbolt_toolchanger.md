@@ -118,7 +118,7 @@ FIRMWARE_RESTART
 | `exit_xy` | Точка отъезда после захвата |
 | `approach_offset` | Смещение по X, с которого начинается медленный заход |
 | `retreat_speed` | `slow` или `fast` — скорость отхода после захвата |
-| `wipe_moves` | Список `dx, dy` относительно `safe_xy` — вытирание об сопливчик у парковки. На парковку не влияет `wipe_gcode` |
+| `wipe_moves` | Список `dx, dy` относительно `safe_xy` — вытирание об сопливчик у парковки. На парковку не влияет `wipe_gcode`. Если для этой головы есть секция `[nozzle_clean tN]`, на парковке вместо `wipe_moves` выполняется она — см. [nozzle_clean.md](nozzle_clean.md) |
 | `wipe_gcode` | Необязательно. Чистка на соплесборнике после `LOAD_FILAMENT` / `UNLOAD_FILAMENT` (`TOOLCHANGER_WIPE`). Старые конфиги без этой строки не меняются. В шаблоне: `{retract}`, `{fast}`, `{slow}`, `{tool_number}` |
 | `coupling` | `solenoid` (S300/S310) или `latch` (S400/S600) |
 | `solenoid_pin` | Имя `[output_pin]` электромагнита |
@@ -161,13 +161,23 @@ after_change_gcode:
 ПАРКОВКА                              ЗАХВАТ
   stage_xy                              сцепка armed (solenoid ON)
   safe_xy                               unpark_x, safe_y     быстро
-  wipe_moves (от safe_xy)               park_xy              медленно
+  wipe_moves (от safe_xy)*              park_xy              медленно
   safe_x, unpark_y                      защёлкивание (рывок)
   park_x + approach_offset              safe_x, unpark_y     retreat_speed
   park_xy               медленно        exit_xy              быстро
   расцепление
   unpark_x, safe_y      медленно
 ```
+
+\* Если у головы есть секция `[nozzle_clean tN]`, этот шаг выполняет она
+(чистка о силиконовую полоску в контейнере, [nozzle_clean.md](nozzle_clean.md))
+вместо `wipe_moves`; без секции ничего не меняется. Выключается в конфиге:
+`nozzle_clean_on_park: False` в `[zbolt_toolchanger]` (все головы) или
+`on_park: False` в секции `[nozzle_clean tN]` (одна голова), тогда парковка
+снова едет `wipe_moves`. Временно, до перезапуска, — командой
+`TOOLCHANGER_NOZZLE_CLEAN ENABLE=0`. После чистки голова
+стоит в `clean_nozzle_front`, следующий шаг — `(safe_x, unpark_y)`. Высоту Z
+для чистки модуль не трогает: задайте её в `before_change_gcode` головы.
 
 Если этого не хватает — задайте `park_gcode` / `get_gcode`; в шаблон
 передаются `{park_x}`, `{park_y}`, `{unpark_x}`, `{unpark_y}`, `{safe_x}`,
@@ -193,6 +203,11 @@ wipe_gcode:
 wipe_gcode:
 	NOZZLE_WIPE_T1 RETRACT={retract}
 ```
+
+Вместо самописных макросов `NOZZLE_WIPE_T0/T1` можно вызвать готовую
+чистку о полоску с рандомизацией траектории
+(`wipe_gcode: NOZZLE_CLEAN TOOL={tool_number} RETRACT={10 if retract else 0}`),
+подробности в [nozzle_clean.md](nozzle_clean.md).
 
 `LOAD_FILAMENT` вызывает `TOOLCHANGER_WIPE RETRACT=1` у активной головы,
 `UNLOAD_FILAMENT` — без втягивания. `{retract}` пробрасывается в макрос
@@ -292,6 +307,7 @@ gcode:
 | `TOOLCHANGER_CALIBRATE_OFFSET [TOOL=1] [TEMP=] [SAMPLES=] [STABILIZE=]` | Калибровка Z-офсета второй головы                                                                |
 | `TOOLCHANGER_SAVE_ADJUST`                                               | Сохранить подстройку Z с учётом офсета активной головы; вызывается из обёртки `SET_GCODE_OFFSET` |
 | `TOOLCHANGER_SERVICE_MODE [ENABLE=1|0]`                                 | Сервисный режим настройки; без параметра показывает текущий                                      |
+| `TOOLCHANGER_NOZZLE_CLEAN [ENABLE=1|0]`                                 | Чистка сопла при парковке (`[nozzle_clean tN]`) вкл/выкл **до перезапуска**; постоянно — `nozzle_clean_on_park` в конфиге. Выкл — вернуться к `wipe_moves`. Без параметра показывает текущее |
 | `TOOLCHANGER_GOTO TOOL=n POINT=park|unpark|safe|stage|exit [SPEED=]`    | Подъехать к точке парковки                                                                       |
 | `TOOLCHANGER_WIPE [TOOL=n] [RETRACT=0|1]`                               | Чистка после load/unload. Без `wipe_gcode` — no-op. `RETRACT=1` после загрузки                   |
 | `TOOLCHANGER_SET_DOCK TOOL=n POINT=… [X= Y=]`                           | Записать координату точки (затем `SAVE_CONFIG`)                                                  |
@@ -526,6 +542,7 @@ MCU присылает состояние кнопки **только при и�
 {{ tc.slider_occupied }}    {# True / False / None #}
 {{ tc.tools.t0.docked }}
 {{ tc.tools.t1.park_x }} {{ tc.tools.t1.safe_y }}
+{{ tc.tools.t0.exit_x }} {{ tc.tools.t0.exit_y }}   {# exit_xy; без него — safe_xy #}
 ```
 
 Геометрия парковок опубликована именно поэтому: `LOAD_FILAMENT` и
