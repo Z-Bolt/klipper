@@ -197,11 +197,11 @@ after_change_gcode:
 ```cfg
 [zbolt_toolchanger_tool t0]
 wipe_gcode:
-	NOZZLE_WIPE_T0 RETRACT={retract}
+    NOZZLE_WIPE_T0 RETRACT={retract}
 
 [zbolt_toolchanger_tool t1]
 wipe_gcode:
-	NOZZLE_WIPE_T1 RETRACT={retract}
+    NOZZLE_WIPE_T1 RETRACT={retract}
 ```
 
 Вместо самописных макросов `NOZZLE_WIPE_T0/T1` можно вызвать готовую
@@ -242,7 +242,7 @@ variable_p3_b_x: 0
 variable_p3_b_y: 0
 variable_wipe_z: 0.4
 gcode:
-	_NOZZLE_WIPE SRC=NOZZLE_WIPE_T0 RETRACT={params.RETRACT|default(0)}
+    _NOZZLE_WIPE SRC=NOZZLE_WIPE_T0 RETRACT={params.RETRACT|default(0)}
 
 [gcode_macro NOZZLE_WIPE_T1]
 variable_p1_x: 0
@@ -259,29 +259,29 @@ variable_p3_b_x: 0
 variable_p3_b_y: 0
 variable_wipe_z: 0.4
 gcode:
-	_NOZZLE_WIPE SRC=NOZZLE_WIPE_T1 RETRACT={params.RETRACT|default(0)}
+    _NOZZLE_WIPE SRC=NOZZLE_WIPE_T1 RETRACT={params.RETRACT|default(0)}
 
 [gcode_macro _NOZZLE_WIPE]
 gcode:
-	{% set m = printer["gcode_macro " ~ params.SRC] %}
-	{% set retract = params.RETRACT|default(0)|int %}
-	G90
-	G1 Z{m.wipe_z} F900
-	G1 X{m.p1_x} Y{m.p1_y} F18000
-	{% if retract %}
-		G91
-		G1 E-10 F1800
-		G90
-	{% endif %}
-	G1 X{m.p2_x} Y{m.p2_y} F3600
-	G1 X{m.p2_back_x} Y{m.p2_back_y} F3600
-	G1 X{m.p2_x} Y{m.p2_y} F3600
-	G1 X{m.p2_back_x} Y{m.p2_back_y} F3600
-	G1 X{m.p2_past_x} Y{m.p2_past_y} F18000
-	G1 X{m.p3_a_x} Y{m.p3_a_y} F18000
-	G1 X{m.p3_b_x} Y{m.p3_b_y} F3600
-	G1 X{m.p3_a_x} Y{m.p3_a_y} F3600
-	G1 X{m.p1_x} Y{m.p1_y} F18000
+    {% set m = printer["gcode_macro " ~ params.SRC] %}
+    {% set retract = params.RETRACT|default(0)|int %}
+    G90
+    G1 Z{m.wipe_z} F900
+    G1 X{m.p1_x} Y{m.p1_y} F18000
+    {% if retract %}
+        G91
+        G1 E-10 F1800
+        G90
+    {% endif %}
+    G1 X{m.p2_x} Y{m.p2_y} F3600
+    G1 X{m.p2_back_x} Y{m.p2_back_y} F3600
+    G1 X{m.p2_x} Y{m.p2_y} F3600
+    G1 X{m.p2_back_x} Y{m.p2_back_y} F3600
+    G1 X{m.p2_past_x} Y{m.p2_past_y} F18000
+    G1 X{m.p3_a_x} Y{m.p3_a_y} F18000
+    G1 X{m.p3_b_x} Y{m.p3_b_y} F3600
+    G1 X{m.p3_a_x} Y{m.p3_a_y} F3600
+    G1 X{m.p1_x} Y{m.p1_y} F18000
 ```
 
 `LOAD_FILAMENT` / `UNLOAD_FILAMENT` подъезжают к `load_x` / `load_y`
