@@ -1,0 +1,2013 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      <link rel="icon" href="../img/favicon.ico">
+      <meta name="generator" content="mkdocs-1.2.4, mkdocs-material-8.1.3">
+    
+    
+      
+        <title>named_probe — дополнительные Z-датчики для мультиголовых принтеров - Klipper documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.edf004c2.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.e6a45f82.min.css">
+        
+      
+    
+    
+    
+      
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,400i,700%7CRoboto+Mono&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../_klipper3d/css/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+
+  <script>function gtag(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],gtag("js",new Date),gtag("config","G-VEN1PGNQL4"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&gtag("event","search",{search_term:this.value})}),"undefined"!=typeof location$&&location$.subscribe(function(e){gtag("config","G-VEN1PGNQL4",{page_path:e.pathname})})})</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VEN1PGNQL4"></script>
+
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue">
+  
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&"object"==typeof palette.color)for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)</script>
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#named_probe-z-" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Klipper documentation" class="md-header__button md-logo" aria-label="Klipper documentation" data-md-component="logo">
+      
+  <img src="../img/klipper.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Klipper documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              named_probe — дополнительные Z-датчики для мультиголовых принтеров
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      <form class="md-header__option" data-md-component="palette">
+        
+          
+          
+          <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+          
+            <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9v1z"/></svg>
+            </label>
+          
+        
+          
+          
+          <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="grey" data-md-color-accent="light-blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_2">
+          
+            <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7M9 21v-1h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1m3-17a5 5 0 0 0-5 5c0 2.05 1.23 3.81 3 4.58V16h4v-2.42c1.77-.77 3-2.53 3-4.58a5 5 0 0 0-5-5z"/></svg>
+            </label>
+          
+        
+      </form>
+    
+    
+      <div class="md-header__option">
+        <div class="md-select">
+          
+          <button class="md-header__button md-icon" aria-label="Select language">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2 0-.68.06-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.923 7.923 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8.008 8.008 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.65 15.65 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2z"/></svg>
+          </button>
+          <div class="md-select__inner">
+            <ul class="md-select__list">
+              
+                <li class="md-select__item">
+                  <a href="/" hreflang="en" class="md-select__link">
+                    English
+                  </a>
+                </li>
+                
+                <li class="md-select__item">
+                  <a href="/zh/" hreflang="zh" class="md-select__link">
+                    简体中文
+                  </a>
+                </li>
+                
+                <li class="md-select__item">
+                  <a href="/zh-Hant/" hreflang="zh-Hant" class="md-select__link">
+                    繁體中文
+                  </a>
+                </li>
+                
+                <li class="md-select__item">
+                  <a href="/hu/" hreflang="hu" class="md-select__link">
+                    Magyar
+                  </a>
+                </li>
+                
+                <li class="md-select__item">
+                  <a href="/de/" hreflang="de" class="md-select__link">
+                    Deutsch
+                  </a>
+                </li>
+                
+                <li class="md-select__item">
+                  <a href="/it/" hreflang="it" class="md-select__link">
+                    Italiano
+                  </a>
+                </li>
+                
+                <li class="md-select__item">
+                  <a href="/fr/" hreflang="fr" class="md-select__link">
+                    Français
+                  </a>
+                </li>
+                
+            </ul>
+          </div>
+        </div>
+      </div>
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7 0-.24-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91 1.61 0 2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08z"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" aria-label="Clear" tabindex="-1">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Klipper3d/klipper/" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Klipper3d/klipper
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Klipper documentation" class="md-nav__button md-logo" aria-label="Klipper documentation" data-md-component="logo">
+      
+  <img src="../img/klipper.svg" alt="logo">
+
+    </a>
+    Klipper documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Klipper3d/klipper/" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Klipper3d/klipper
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Overview.html" class="md-nav__link">
+        Overview
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Features.html" class="md-nav__link">
+        Features
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FAQ.html" class="md-nav__link">
+        Frequently Asked Questions
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Releases.html" class="md-nav__link">
+        Releases
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Config_Changes.html" class="md-nav__link">
+        Configuration Changes
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Contact.html" class="md-nav__link">
+        Contact
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_7" type="checkbox" id="__nav_7" >
+      
+      
+      
+      
+        <label class="md-nav__link" for="__nav_7">
+          Installation and Configuration
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Installation and Configuration" data-md-level="1">
+        <label class="md-nav__title" for="__nav_7">
+          <span class="md-nav__icon md-icon"></span>
+          Installation and Configuration
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_7_1" type="checkbox" id="__nav_7_1" >
+      
+      
+      
+      
+        <label class="md-nav__link" for="__nav_7_1">
+          Installation
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Installation" data-md-level="2">
+        <label class="md-nav__title" for="__nav_7_1">
+          <span class="md-nav__icon md-icon"></span>
+          Installation
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Installation.html" class="md-nav__link">
+        Installation
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OctoPrint.html" class="md-nav__link">
+        OctoPrint for Klipper
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_7_2" type="checkbox" id="__nav_7_2" >
+      
+      
+      
+      
+        <label class="md-nav__link" for="__nav_7_2">
+          Configuration Reference
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Configuration Reference" data-md-level="2">
+        <label class="md-nav__title" for="__nav_7_2">
+          <span class="md-nav__icon md-icon"></span>
+          Configuration Reference
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Config_Reference.html" class="md-nav__link">
+        Configuration reference
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Rotation_Distance.html" class="md-nav__link">
+        Rotation distance
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Config_checks.html" class="md-nav__link">
+        Configuration checks
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_7_4" type="checkbox" id="__nav_7_4" >
+      
+      
+      
+      
+        <label class="md-nav__link" for="__nav_7_4">
+          Bed Level
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Bed Level" data-md-level="2">
+        <label class="md-nav__title" for="__nav_7_4">
+          <span class="md-nav__icon md-icon"></span>
+          Bed Level
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Bed_Level.html" class="md-nav__link">
+        Bed leveling
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Delta_Calibrate.html" class="md-nav__link">
+        Delta calibration
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Probe_Calibrate.html" class="md-nav__link">
+        Probe calibration
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLTouch.html" class="md-nav__link">
+        BL-Touch
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Manual_Level.html" class="md-nav__link">
+        Manual leveling
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Bed_Mesh.html" class="md-nav__link">
+        Bed Mesh
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Endstop_Phase.html" class="md-nav__link">
+        Endstop phase
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Axis_Twist_Compensation.html" class="md-nav__link">
+        Axis Twist Compensation
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_7_5" type="checkbox" id="__nav_7_5" >
+      
+      
+      
+      
+        <label class="md-nav__link" for="__nav_7_5">
+          Resonance Compensation
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Resonance Compensation" data-md-level="2">
+        <label class="md-nav__title" for="__nav_7_5">
+          <span class="md-nav__icon md-icon"></span>
+          Resonance Compensation
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Resonance_Compensation.html" class="md-nav__link">
+        Resonance Compensation
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Measuring_Resonances.html" class="md-nav__link">
+        Measuring Resonances
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Pressure_Advance.html" class="md-nav__link">
+        Pressure advance
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../G-Codes.html" class="md-nav__link">
+        G-Codes
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_7_8" type="checkbox" id="__nav_7_8" >
+      
+      
+      
+      
+        <label class="md-nav__link" for="__nav_7_8">
+          Command templates
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Command templates" data-md-level="2">
+        <label class="md-nav__title" for="__nav_7_8">
+          <span class="md-nav__icon md-icon"></span>
+          Command templates
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Command_Templates.html" class="md-nav__link">
+        Commands templates
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Status_Reference.html" class="md-nav__link">
+        Status reference
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TMC_Drivers.html" class="md-nav__link">
+        TMC drivers
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Multi_MCU_Homing.html" class="md-nav__link">
+        Multiple Micro-controller Homing and Probing
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Slicers.html" class="md-nav__link">
+        Slicers
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Skew_Correction.html" class="md-nav__link">
+        Skew correction
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Exclude_Object.html" class="md-nav__link">
+        Exclude Objects
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Using_PWM_Tools.html" class="md-nav__link">
+        Using PWM tools
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_8" type="checkbox" id="__nav_8" >
+      
+      
+      
+      
+        <label class="md-nav__link" for="__nav_8">
+          Developer Documentation
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Developer Documentation" data-md-level="1">
+        <label class="md-nav__title" for="__nav_8">
+          <span class="md-nav__icon md-icon"></span>
+          Developer Documentation
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Code_Overview.html" class="md-nav__link">
+        Code overview
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Kinematics.html" class="md-nav__link">
+        Kinematics
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Protocol.html" class="md-nav__link">
+        Protocol
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../API_Server.html" class="md-nav__link">
+        API server
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MCU_Commands.html" class="md-nav__link">
+        MCU commands
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CANBUS_protocol.html" class="md-nav__link">
+        CANBUS protocol
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Debugging.html" class="md-nav__link">
+        Debugging
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Benchmarks.html" class="md-nav__link">
+        Benchmarks
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTRIBUTING.html" class="md-nav__link">
+        Contributing to Klipper
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Packaging.html" class="md-nav__link">
+        Packaging Klipper
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_9" type="checkbox" id="__nav_9" >
+      
+      
+      
+      
+        <label class="md-nav__link" for="__nav_9">
+          Device Specific Documents
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Device Specific Documents" data-md-level="1">
+        <label class="md-nav__title" for="__nav_9">
+          <span class="md-nav__icon md-icon"></span>
+          Device Specific Documents
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Example_Configs.html" class="md-nav__link">
+        Example configurations
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDCard_Updates.html" class="md-nav__link">
+        SDCard updates
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RPi_microcontroller.html" class="md-nav__link">
+        RPi microcontroller
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Beaglebone.html" class="md-nav__link">
+        Beaglebone
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Bootloaders.html" class="md-nav__link">
+        Bootloaders
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Bootloader_Entry.html" class="md-nav__link">
+        Bootloader Entry
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CANBUS.html" class="md-nav__link">
+        CANBUS
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CANBUS_Troubleshooting.html" class="md-nav__link">
+        CANBUS Troubleshooting
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TSL1401CL_Filament_Width_Sensor.html" class="md-nav__link">
+        TSL1401CL filament width sensor
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Hall_Filament_Width_Sensor.html" class="md-nav__link">
+        Hall filament width sensor
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Eddy_Probe.html" class="md-nav__link">
+        Eddy Current Inductive probe
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Load_Cell.html" class="md-nav__link">
+        Load Cells
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Sponsors.html" class="md-nav__link">
+        Sponsors
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    Идея
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    Требования и совместимость
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    Установка
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    Конфигурация
+  </a>
+  
+    <nav class="md-nav" aria-label="Конфигурация">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#named_probe-name" class="md-nav__link">
+    Секция [named_probe NAME]
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stock-probe" class="md-nav__link">
+    Параметры (как у stock [probe])
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s800-t0-stock-t1-named" class="md-nav__link">
+    Пример для S800 (T0 stock + T1 named)
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    Команды
+  </a>
+  
+    <nav class="md-nav" aria-label="Команды">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probe_named" class="md-nav__link">
+    PROBE_NAMED
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#query_probe_named" class="md-nav__link">
+    QUERY_PROBE_NAMED
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    Чего модуль намеренно не делает
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#moonraker" class="md-nav__link">
+    Статус для макросов и Moonraker
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#z-s800" class="md-nav__link">
+    Пример макроса Z-офсета (S800)
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    Как устроено внутри (кратко)
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    Проверка после установки
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    Типичные проблемы
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    Лицензия
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          <div class="md-content" data-md-component="content">
+            <article class="md-content__inner md-typeset">
+              
+                
+<a href="https://github.com/Klipper3d/klipper/blob/master/docs/zbolt/named_probe.md" title="Edit this page" class="md-content__button md-icon">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25z"/></svg>
+</a>
+
+
+<h1 id="named_probe-z-">named_probe — дополнительные Z-датчики для мультиголовых принтеров<a class="headerlink" href="#named_probe-z-" title="Permanent link">&para;</a></h1>
+<p>Расширение Klipper для машин с <strong>несколькими независимыми</strong> tip-датчиками
+(контакт сопла со столом / пьезо / endstop на каждой голове).</p>
+<p><strong>Зачем:</strong> в stock Klipper допускается только одна секция <code>[probe]</code>. Команда
+<code>PROBE</code>, homing через <code>probe:z_virtual_endstop</code>, bed mesh и QGL всегда
+используют этот единственный датчик. На dual/IDEX с отдельным пином на T0 и T1
+нужно явно пробовать <strong>другим</strong> датчиком — без подмены глобального <code>PROBE</code>.</p>
+<p><strong>Что делает модуль:</strong></p>
+<ul>
+<li>регистрирует именованные секции <code>[named_probe NAME]</code>;</li>
+<li>даёт команды <code>PROBE_NAMED</code> / <code>QUERY_PROBE_NAMED</code> с mux-параметром <code>PROBE=</code>;</li>
+<li><strong>не</strong> перехватывает stock <code>PROBE</code> и <strong>не</strong> регистрирует
+  <code>probe:z_virtual_endstop</code>.</li>
+</ul>
+<p><strong>Где лежат файлы:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>klippy/extras/named_probe.py</code></td>
+<td>Модуль</td>
+</tr>
+<tr>
+<td><code>docs/zbolt/named_probe.md</code></td>
+<td>Эта документация</td>
+</tr>
+</tbody>
+</table>
+<p>Исходники: <code>klippy/extras/named_probe.py</code> в форке Z-Bolt.</p>
+<p>Рабочий пример на S800 HT Dual:</p>
+<ul>
+<li>конфиг датчика: <code>Config_printer/…/S800 HT Dual v2.0/klipper-config/bed.cfg</code></li>
+<li>макросы <code>Zoffset</code> / <code>_GT1</code>: <code>…/klipper-config/tools.cfg</code></li>
+</ul>
+<hr />
+<h2 id="_1">Идея<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>[probe]  pin=PA0          ← T0, homing / QGL / BED_MESH / обычный PROBE
+     │
+     └── stock Klipper
+
+[named_probe t1] pin=PA2  ← T1, только явным вызовом
+     │
+     ├── PROBE_NAMED PROBE=t1
+     └── QUERY_PROBE_NAMED PROBE=t1
+</code></pre></div>
+
+<p>Типичный сценарий калибровки Z-офсета между головами:</p>
+<ol>
+<li>Homing / касание стола соплом T0 через обычный <code>PROBE</code>.</li>
+<li>Смена инструмента на T1.</li>
+<li>Касание тем же местом стола соплом T1 через <code>PROBE_NAMED PROBE=t1</code>.</li>
+<li>Макрос читает <code>printer["named_probe t1"].last_z_result</code> и сохраняет офсет.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Zoffset
+  │
+  ├─ T0: PROBE / PROBE          ← stock [probe]
+  ├─ T1 (toolchange)
+  ├─ T1: PROBE_NAMED × 3        ← [named_probe t1]
+  └─ _GT1 → SAVE_VARIABLE t1_z_offset
+</code></pre></div>
+
+<hr />
+<h2 id="_2">Требования и совместимость<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Нужен установленный stock <code>[probe]</code> (для Z-homing / mesh на этой машине).</li>
+<li>Модуль рассчитан на API <code>probe.py</code>, где:<ul>
+<li><code>ProbeEndstopWrapper(config)</code> принимает только <code>config</code>;</li>
+<li>результат пробы — список <code>[x, y, z]</code>;</li>
+<li>есть <code>ProbeSessionHelper</code>, <code>ProbeParameterHelper</code>, <code>ProbeOffsetsHelper</code>,
+  <code>run_single_probe</code>.</li>
+</ul>
+</li>
+<li>Проверено на Klipper <code>v0.13.0</code> (в т.ч. форк Z-Bolt / Spider).</li>
+<li>На совсем свежем upstream с другим конструктором <code>ProbeEndstopWrapper</code>
+  модуль может потребовать правки — смотрите traceback при загрузке.</li>
+</ul>
+<hr />
+<h2 id="_3">Установка<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>Модули входят в состав форка Z-Bolt (<code>klippy/extras/</code>), поэтому отдельно
+ставить ничего не нужно — они приезжают вместе с обновлением прошивки:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/klipper<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>pull
+sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>klipper
+<span class="c1"># в консоли Klipper / Fluidd:</span>
+FIRMWARE_RESTART
+</code></pre></div>
+
+<p>На принтерах Klipper обновляется через <code>update_manager</code> в Moonraker.</p>
+<p>После правок только <code>.py</code> достаточно <code>restart klipper</code> + <code>FIRMWARE_RESTART</code>.
+После правок <code>.cfg</code> — достаточно <code>RESTART</code> / <code>FIRMWARE_RESTART</code>.</p>
+<hr />
+<h2 id="_4">Конфигурация<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="named_probe-name">Секция <code>[named_probe NAME]</code><a class="headerlink" href="#named_probe-name" title="Permanent link">&para;</a></h3>
+<p>Имя после <code>named_probe</code> — идентификатор датчика для команд и статуса.
+Пример: <code>[named_probe t1]</code> → команды с <code>PROBE=t1</code>, статус
+<code>printer["named_probe t1"]</code>.</p>
+<p>Можно объявить несколько датчиков:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[named_probe t1]</span>
+<span class="na">pin</span><span class="o">:</span><span class="w"> </span><span class="s">PA2</span>
+<span class="na">z_offset</span><span class="o">:</span><span class="w"> </span><span class="s">0.0</span>
+<span class="na">...</span>
+
+<span class="k">[named_probe t2]</span>
+<span class="na">pin</span><span class="o">:</span><span class="w"> </span><span class="s">PB0</span>
+<span class="na">z_offset</span><span class="o">:</span><span class="w"> </span><span class="s">0.0</span>
+<span class="na">...</span>
+</code></pre></div>
+
+<h3 id="stock-probe">Параметры (как у stock <code>[probe]</code>)<a class="headerlink" href="#stock-probe" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Обязательный</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pin</code></td>
+<td>да</td>
+<td>GPIO endstop/датчика (например <code>PA2</code>, <code>^PA2</code>, <code>!PB0</code>, <code>expander:PA3</code>)</td>
+</tr>
+<tr>
+<td><code>z_offset</code></td>
+<td>да</td>
+<td>Z-смещение датчика относительно сопла (мм), как у <code>[probe]</code></td>
+</tr>
+<tr>
+<td><code>x_offset</code></td>
+<td>нет, <code>0</code></td>
+<td>XY-смещение датчика относительно сопла</td>
+</tr>
+<tr>
+<td><code>y_offset</code></td>
+<td>нет, <code>0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>speed</code></td>
+<td>нет, <code>5.0</code></td>
+<td>Скорость спуска при пробе (мм/с)</td>
+</tr>
+<tr>
+<td><code>lift_speed</code></td>
+<td>нет, = <code>speed</code></td>
+<td>Скорость подъёма между сэмплами</td>
+</tr>
+<tr>
+<td><code>samples</code></td>
+<td>нет, <code>1</code></td>
+<td>Число касаний за одну команду</td>
+</tr>
+<tr>
+<td><code>sample_retract_dist</code></td>
+<td>нет, <code>2.0</code></td>
+<td>Подъём между сэмплами (мм)</td>
+</tr>
+<tr>
+<td><code>samples_result</code></td>
+<td>нет, <code>average</code></td>
+<td><code>average</code> или <code>median</code></td>
+</tr>
+<tr>
+<td><code>samples_tolerance</code></td>
+<td>нет, <code>0.1</code></td>
+<td>Допуск разброса сэмплов (мм)</td>
+</tr>
+<tr>
+<td><code>samples_tolerance_retries</code></td>
+<td>нет, <code>0</code></td>
+<td>Сколько раз повторить серию при выходе за допуск</td>
+</tr>
+<tr>
+<td><code>deactivate_on_each_sample</code></td>
+<td>нет, <code>True</code></td>
+<td>Вызывать deactivate между сэмплами</td>
+</tr>
+<tr>
+<td><code>activate_gcode</code></td>
+<td>нет</td>
+<td>G-code перед касанием (опускание щупа и т.п.)</td>
+</tr>
+<tr>
+<td><code>deactivate_gcode</code></td>
+<td>нет</td>
+<td>G-code после касания</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s800-t0-stock-t1-named">Пример для S800 (T0 stock + T1 named)<a class="headerlink" href="#s800-t0-stock-t1-named" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">[probe]</span>
+<span class="na">pin</span><span class="o">:</span><span class="w"> </span><span class="s">PA0</span>
+<span class="na">x_offset</span><span class="o">:</span><span class="w"> </span><span class="s">0.0</span>
+<span class="na">y_offset</span><span class="o">:</span><span class="w"> </span><span class="s">0.0</span>
+<span class="na">z_offset</span><span class="o">:</span><span class="w"> </span><span class="s">-0.0</span>
+<span class="na">speed</span><span class="o">:</span><span class="w"> </span><span class="s">0.8</span>
+<span class="na">lift_speed</span><span class="o">:</span><span class="w"> </span><span class="s">25</span>
+<span class="na">samples</span><span class="o">:</span><span class="w"> </span><span class="s">1</span>
+<span class="na">sample_retract_dist</span><span class="o">:</span><span class="w"> </span><span class="s">2.0</span>
+<span class="na">samples_result</span><span class="o">:</span><span class="w"> </span><span class="s">average</span>
+<span class="na">samples_tolerance</span><span class="o">:</span><span class="w"> </span><span class="s">0.04</span>
+<span class="na">samples_tolerance_retries</span><span class="o">:</span><span class="w"> </span><span class="s">0</span>
+
+<span class="k">[named_probe t1]</span>
+<span class="na">pin</span><span class="o">:</span><span class="w"> </span><span class="s">PA2</span>
+<span class="na">x_offset</span><span class="o">:</span><span class="w"> </span><span class="s">0.0</span>
+<span class="na">y_offset</span><span class="o">:</span><span class="w"> </span><span class="s">0.0</span>
+<span class="na">z_offset</span><span class="o">:</span><span class="w"> </span><span class="s">0.0</span>
+<span class="na">speed</span><span class="o">:</span><span class="w"> </span><span class="s">0.8</span>
+<span class="na">lift_speed</span><span class="o">:</span><span class="w"> </span><span class="s">25</span>
+<span class="na">samples</span><span class="o">:</span><span class="w"> </span><span class="s">1</span>
+<span class="na">sample_retract_dist</span><span class="o">:</span><span class="w"> </span><span class="s">2.0</span>
+<span class="na">samples_result</span><span class="o">:</span><span class="w"> </span><span class="s">average</span>
+<span class="na">samples_tolerance</span><span class="o">:</span><span class="w"> </span><span class="s">0.04</span>
+<span class="na">samples_tolerance_retries</span><span class="o">:</span><span class="w"> </span><span class="s">0</span>
+</code></pre></div>
+
+<p><code>stepper_z</code> по-прежнему использует <code>endstop_pin: probe:z_virtual_endstop</code> —
+это endstop <strong>только</strong> от stock <code>[probe]</code>, не от <code>named_probe</code>.</p>
+<hr />
+<h2 id="_5">Команды<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>Команды — <strong>mux</strong>: обязательно указать <code>PROBE=&lt;имя&gt;</code> из секции
+<code>[named_probe &lt;имя&gt;]</code>.</p>
+<h3 id="probe_named"><code>PROBE_NAMED</code><a class="headerlink" href="#probe_named" title="Permanent link">&para;</a></h3>
+<p>Проба Z текущей XY-позиции выбранным датчиком.</p>
+<div class="highlight"><pre><span></span><code>PROBE_NAMED PROBE=t1
+</code></pre></div>
+
+<p>Опциональные переопределения параметров (как у stock <code>PROBE</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PROBE</code></td>
+<td><strong>Обязательный.</strong> Имя датчика (<code>t1</code>, <code>t2</code>, …)</td>
+</tr>
+<tr>
+<td><code>PROBE_SPEED</code></td>
+<td>Скорость спуска (мм/с)</td>
+</tr>
+<tr>
+<td><code>LIFT_SPEED</code></td>
+<td>Скорость подъёма между сэмплами</td>
+</tr>
+<tr>
+<td><code>SAMPLES</code></td>
+<td>Число касаний</td>
+</tr>
+<tr>
+<td><code>SAMPLE_RETRACT_DIST</code></td>
+<td>Подъём между касаниями</td>
+</tr>
+<tr>
+<td><code>SAMPLES_TOLERANCE</code></td>
+<td>Допуск разброса</td>
+</tr>
+<tr>
+<td><code>SAMPLES_TOLERANCE_RETRIES</code></td>
+<td>Повторы серии</td>
+</tr>
+<tr>
+<td><code>SAMPLES_RESULT</code></td>
+<td><code>average</code> / <code>median</code></td>
+</tr>
+</tbody>
+</table>
+<p>Пример:</p>
+<div class="highlight"><pre><span></span><code>PROBE_NAMED PROBE=t1 SAMPLES=3 SAMPLE_RETRACT_DIST=2 PROBE_SPEED=0.8
+</code></pre></div>
+
+<p>Поведение:</p>
+<ol>
+<li>Требует, чтобы ось Z уже была захомлена (<code>Must home before probe</code>).</li>
+<li>Опускает Z до срабатывания пина датчика.</li>
+<li>При нескольких сэмплах усредняет / берёт медиану.</li>
+<li>Пишет в консоль: <code>named_probe t1: Result is z=…</code>.</li>
+<li>Сохраняет результат в <code>printer["named_probe t1"].last_z_result</code>
+   (значение Z в мм, координата касания).</li>
+</ol>
+<h3 id="query_probe_named"><code>QUERY_PROBE_NAMED</code><a class="headerlink" href="#query_probe_named" title="Permanent link">&para;</a></h3>
+<p>Опрос состояния пина без движения.</p>
+<div class="highlight"><pre><span></span><code>QUERY_PROBE_NAMED PROBE=t1
+</code></pre></div>
+
+<p>Ответ: <code>named_probe t1: open</code> или <code>named_probe t1: TRIGGERED</code>.</p>
+<p>Полезно для проверки проводки до первой реальной пробы: вручную
+надавите на датчик / коснитесь соплом и смотрите смену состояния.</p>
+<h3 id="_6">Чего модуль намеренно не делает<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Действие</th>
+<th>Как делать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Homing Z</td>
+<td>Stock <code>[probe]</code> + <code>G28</code> / <code>probe:z_virtual_endstop</code></td>
+</tr>
+<tr>
+<td>Bed mesh / QGL</td>
+<td>Обычные команды Klipper → всегда stock <code>probe</code></td>
+</tr>
+<tr>
+<td><code>PROBE</code> без имени</td>
+<td>Stock датчик T0</td>
+</tr>
+<tr>
+<td>Автосмена датчика при <code>T0</code>/<code>T1</code></td>
+<td>Не встроена; вызывайте <code>PROBE_NAMED</code> явно в макросах</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="moonraker">Статус для макросов и Moonraker<a class="headerlink" href="#moonraker" title="Permanent link">&para;</a></h2>
+<p>Объект: <code>printer["named_probe t1"]</code> (имя с пробелом — в кавычках).</p>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Тип</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>Короткое имя (<code>t1</code>)</td>
+</tr>
+<tr>
+<td><code>last_z_result</code></td>
+<td>float</td>
+<td>Z последней успешной <code>PROBE_NAMED</code></td>
+</tr>
+<tr>
+<td><code>last_query</code></td>
+<td>bool</td>
+<td>Результат последнего <code>QUERY_PROBE_NAMED</code> (<code>true</code> = TRIGGERED)</td>
+</tr>
+</tbody>
+</table>
+<p>Пример в Jinja:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">{%</span> <span class="k">set</span> <span class="nv">z</span> <span class="o">=</span> <span class="nv">printer</span><span class="o">[</span><span class="s2">&quot;named_probe t1&quot;</span><span class="o">]</span><span class="nv">.last_z_result</span><span class="o">|</span><span class="nf">float</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">set</span> <span class="nv">cfg</span> <span class="o">=</span> <span class="nv">printer</span><span class="o">[</span><span class="s2">&quot;configfile&quot;</span><span class="o">]</span><span class="nv">.config</span><span class="o">[</span><span class="s2">&quot;named_probe t1&quot;</span><span class="o">]</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">set</span> <span class="nv">z_off</span> <span class="o">=</span> <span class="nv">cfg.z_offset</span><span class="o">|</span><span class="nf">default</span><span class="o">(</span><span class="m">0</span><span class="o">)|</span><span class="nf">float</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">set</span> <span class="nv">tool_z</span> <span class="o">=</span> <span class="o">(</span><span class="nv">z</span> <span class="o">-</span> <span class="nv">z_off</span><span class="o">)|</span><span class="nf">round</span><span class="o">(</span><span class="m">3</span><span class="o">)</span> <span class="cp">%}</span>
+</code></pre></div>
+
+<p>Запрос через Moonraker:</p>
+<div class="highlight"><pre><span></span><code>GET /printer/objects/query?named_probe%20t1
+</code></pre></div>
+
+<hr />
+<h2 id="z-s800">Пример макроса Z-офсета (S800)<a class="headerlink" href="#z-s800" title="Permanent link">&para;</a></h2>
+<p>Логика:</p>
+<ol>
+<li>Прогрев обеих голов, термостабилизация.</li>
+<li>Две пробы stock <code>PROBE</code> на T0 (опорная плоскость / прогрев механизма).</li>
+<li><code>T1</code>, три пробы <code>PROBE_NAMED PROBE=t1</code>.</li>
+<li><code>_GT1</code> пишет <code>t1_z_offset</code> в <code>variables.cfg</code>.</li>
+</ol>
+<p>Фрагмент:</p>
+<div class="highlight"><pre><span></span><code>[gcode_macro _GT1]
+gcode:
+<span class="w">    </span>{% set T1ProbeValue = printer[&quot;named_probe t1&quot;].last_z_result|default(0)|float %}
+<span class="w">    </span>{% set probeConfig = printer[&#39;configfile&#39;].config[&quot;named_probe t1&quot;] %}
+<span class="w">    </span>{% set ProbeOffset = 0 %}
+<span class="w">    </span>{% if probeConfig %}
+<span class="w">        </span>{% set ProbeOffset = probeConfig.z_offset|default(0)|float %}
+<span class="w">    </span>{% endif %}
+<span class="w">    </span>{% set T1OffsetZ = (T1ProbeValue - ProbeOffset)|round(3) %}
+<span class="w">    </span>RESPOND PREFIX=&quot;[+]&quot; MSG=&quot;Офсет T1 - {T1OffsetZ}мм&quot;
+<span class="w">    </span>SAVE_VARIABLE VARIABLE=t1_z_offset VALUE={T1OffsetZ}
+
+[gcode_macro Zoffset]
+gcode:
+<span class="w">    </span>...
+<span class="w">    </span><span class="c">; T0</span>
+<span class="w">    </span>PROBE
+<span class="w">    </span>G1 Z2 F1200
+<span class="w">    </span>PROBE
+<span class="w">    </span>...
+<span class="w">    </span><span class="k">T</span><span class="m">1</span>
+<span class="w">    </span>PROBE_NAMED PROBE=t1
+<span class="w">    </span>G1 Z2 F1200
+<span class="w">    </span>PROBE_NAMED PROBE=t1
+<span class="w">    </span>G1 Z2 F1200
+<span class="w">    </span>PROBE_NAMED PROBE=t1
+<span class="w">    </span>G1 Z2 F1200
+<span class="w">    </span>_GT1
+</code></pre></div>
+
+<p>Полные макросы — в <code>tools.cfg</code> профиля S800.</p>
+<hr />
+<h2 id="_7">Как устроено внутри (кратко)<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<ol>
+<li><code>load_config_prefix</code> создаёт экземпляр на каждую секцию
+   <code>[named_probe NAME]</code>.</li>
+<li>Используется stock <code>ProbeEndstopWrapper</code> на своём <code>pin</code>.</li>
+<li>Сессия пробы (<code>NamedProbeSession</code>) повторяет логику
+   <code>HomingViaProbeHelper</code> (спуск через <code>homing.probing_move</code>), но
+   <strong>без</strong> <code>pins.register_chip('probe', …)</code> — чтобы не конфликтовать
+   с основным <code>z_virtual_endstop</code>.</li>
+<li>Усреднение сэмплов — через stock <code>ProbeSessionHelper</code>.</li>
+<li>Команды регистрируются как mux (<code>register_mux_command</code>), ключ <code>PROBE</code>.</li>
+</ol>
+<hr />
+<h2 id="_8">Проверка после установки<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<ol>
+<li><code>FIRMWARE_RESTART</code> → Printer is ready.</li>
+<li>В Moonraker / Fluidd объект <code>named_probe t1</code> присутствует в статусе.</li>
+<li><code>QUERY_PROBE_NAMED PROBE=t1</code> → <code>open</code>; при ручном срабатывании датчика →
+   <code>TRIGGERED</code>.</li>
+<li>После <code>G28</code> и позиционирования над столом на активной T1:
+   <code>PROBE_NAMED PROBE=t1</code> → корректный Z в ответе и в <code>last_z_result</code>.</li>
+<li>Полный прогон <code>Zoffset</code> → обновление <code>t1_z_offset</code> в <code>variables.cfg</code>.</li>
+</ol>
+<hr />
+<h2 id="_9">Типичные проблемы<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p><strong>Unknown config object <code>named_probe …</code></strong>
+   Файл не лежит в <code>~/klipper/klippy/extras/named_probe.py</code>, опечатка в имени
+   или не сделан <code>FIRMWARE_RESTART</code>.</p>
+</li>
+<li>
+<p><strong><code>ProbeEndstopWrapper.__init__() takes 2 positional arguments but 4 were given</code></strong>
+   На хосте другая (более новая) версия <code>probe.py</code>. Нужна адаптация модуля
+   под актуальный API.</p>
+</li>
+<li>
+<p><strong><code>Pin '…' is not a valid pin name</code></strong>
+   В конфиге остался placeholder или неверный GPIO. Укажите реальный пин MCU
+   (<code>PA2</code>, <code>expander:PBx</code>, с <code>^</code> / <code>!</code> при необходимости).</p>
+</li>
+<li>
+<p><strong><code>Must home before probe</code></strong>
+   Сначала <code>G28</code> (Z через stock probe).</p>
+</li>
+<li>
+<p><strong>Проба T1 срабатывает «не тем» датчиком</strong>
+   Убедитесь, что вызываете именно <code>PROBE_NAMED PROBE=t1</code>, а не <code>PROBE</code>.
+   Проверьте пин секции <code>[named_probe t1]</code> мультиметром /
+   <code>QUERY_PROBE_NAMED</code>.</p>
+</li>
+<li>
+<p><strong>Конфликт пина</strong>
+   Пин <code>named_probe</code> не должен совпадать с уже занятым (<code>[probe]</code>,
+   endstop осей, fan, servo на том же MCU-пине). <code>expander:PA2</code> и <code>PA2</code>
+   на основном MCU — <strong>разные</strong> пины.</p>
+</li>
+<li>
+<p><strong>Bed mesh / QGL «не видят» второй датчик</strong>
+   Так и задумано. Mesh и QGL идут через stock <code>[probe]</code>. Для второй головы
+   используйте офсет инструмента (<code>SET_GCODE_OFFSET</code> / переменные), а не
+   второй mesh.</p>
+</li>
+</ol>
+<hr />
+<h2 id="_10">Лицензия<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<p>GNU GPLv3 (как у Klipper).</p>
+
+              
+            </article>
+          </div>
+        </div>
+        
+          <a href="#" class="md-top md-icon" data-md-component="top" data-md-state="hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"/></svg>
+            Back to top
+          </a>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.top", "search.suggest", "search.highlight", "search.share"], "translations": {"clipboard.copy": "Copy to clipboard", "clipboard.copied": "Copied to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.placeholder": "Search", "search.result.placeholder": "Type to start searching", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.term.missing": "Missing", "select.version.title": "Select version"}, "search": "../assets/javascripts/workers/search.0bbba5b5.min.js"}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.e1a181d9.min.js"></script>
+      
+    
+  </body>
+</html>

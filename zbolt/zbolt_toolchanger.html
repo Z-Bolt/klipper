@@ -1,0 +1,2378 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      <link rel="icon" href="../img/favicon.ico">
+      <meta name="generator" content="mkdocs-1.2.4, mkdocs-material-8.1.3">
+    
+    
+      
+        <title>pzbolt_toolchanger — тулченджер Z-Bolt как расширение Klipper - Klipper documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.edf004c2.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.e6a45f82.min.css">
+        
+      
+    
+    
+    
+      
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,400i,700%7CRoboto+Mono&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../_klipper3d/css/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+
+  <script>function gtag(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],gtag("js",new Date),gtag("config","G-VEN1PGNQL4"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&gtag("event","search",{search_term:this.value})}),"undefined"!=typeof location$&&location$.subscribe(function(e){gtag("config","G-VEN1PGNQL4",{page_path:e.pathname})})})</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VEN1PGNQL4"></script>
+
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue">
+  
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&"object"==typeof palette.color)for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)</script>
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#pzbolt_toolchanger-z-bolt-klipper" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Klipper documentation" class="md-header__button md-logo" aria-label="Klipper documentation" data-md-component="logo">
+      
+  <img src="../img/klipper.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Klipper documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              pzbolt_toolchanger — тулченджер Z-Bolt как расширение Klipper
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      <form class="md-header__option" data-md-component="palette">
+        
+          
+          
+          <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+          
+            <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9v1z"/></svg>
+            </label>
+          
+        
+          
+          
+          <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="grey" data-md-color-accent="light-blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_2">
+          
+            <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7M9 21v-1h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1m3-17a5 5 0 0 0-5 5c0 2.05 1.23 3.81 3 4.58V16h4v-2.42c1.77-.77 3-2.53 3-4.58a5 5 0 0 0-5-5z"/></svg>
+            </label>
+          
+        
+      </form>
+    
+    
+      <div class="md-header__option">
+        <div class="md-select">
+          
+          <button class="md-header__button md-icon" aria-label="Select language">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2 0-.68.06-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.923 7.923 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8.008 8.008 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.65 15.65 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2z"/></svg>
+          </button>
+          <div class="md-select__inner">
+            <ul class="md-select__list">
+              
+                <li class="md-select__item">
+                  <a href="/" hreflang="en" class="md-select__link">
+                    English
+                  </a>
+                </li>
+                
+                <li class="md-select__item">
+                  <a href="/zh/" hreflang="zh" class="md-select__link">
+                    简体中文
+                  </a>
+                </li>
+                
+                <li class="md-select__item">
+                  <a href="/zh-Hant/" hreflang="zh-Hant" class="md-select__link">
+                    繁體中文
+                  </a>
+                </li>
+                
+                <li class="md-select__item">
+                  <a href="/hu/" hreflang="hu" class="md-select__link">
+                    Magyar
+                  </a>
+                </li>
+                
+                <li class="md-select__item">
+                  <a href="/de/" hreflang="de" class="md-select__link">
+                    Deutsch
+                  </a>
+                </li>
+                
+                <li class="md-select__item">
+                  <a href="/it/" hreflang="it" class="md-select__link">
+                    Italiano
+                  </a>
+                </li>
+                
+                <li class="md-select__item">
+                  <a href="/fr/" hreflang="fr" class="md-select__link">
+                    Français
+                  </a>
+                </li>
+                
+            </ul>
+          </div>
+        </div>
+      </div>
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7 0-.24-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91 1.61 0 2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08z"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" aria-label="Clear" tabindex="-1">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Klipper3d/klipper/" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Klipper3d/klipper
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Klipper documentation" class="md-nav__button md-logo" aria-label="Klipper documentation" data-md-component="logo">
+      
+  <img src="../img/klipper.svg" alt="logo">
+
+    </a>
+    Klipper documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Klipper3d/klipper/" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Klipper3d/klipper
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Overview.html" class="md-nav__link">
+        Overview
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Features.html" class="md-nav__link">
+        Features
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FAQ.html" class="md-nav__link">
+        Frequently Asked Questions
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Releases.html" class="md-nav__link">
+        Releases
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Config_Changes.html" class="md-nav__link">
+        Configuration Changes
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Contact.html" class="md-nav__link">
+        Contact
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_7" type="checkbox" id="__nav_7" >
+      
+      
+      
+      
+        <label class="md-nav__link" for="__nav_7">
+          Installation and Configuration
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Installation and Configuration" data-md-level="1">
+        <label class="md-nav__title" for="__nav_7">
+          <span class="md-nav__icon md-icon"></span>
+          Installation and Configuration
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_7_1" type="checkbox" id="__nav_7_1" >
+      
+      
+      
+      
+        <label class="md-nav__link" for="__nav_7_1">
+          Installation
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Installation" data-md-level="2">
+        <label class="md-nav__title" for="__nav_7_1">
+          <span class="md-nav__icon md-icon"></span>
+          Installation
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Installation.html" class="md-nav__link">
+        Installation
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OctoPrint.html" class="md-nav__link">
+        OctoPrint for Klipper
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_7_2" type="checkbox" id="__nav_7_2" >
+      
+      
+      
+      
+        <label class="md-nav__link" for="__nav_7_2">
+          Configuration Reference
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Configuration Reference" data-md-level="2">
+        <label class="md-nav__title" for="__nav_7_2">
+          <span class="md-nav__icon md-icon"></span>
+          Configuration Reference
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Config_Reference.html" class="md-nav__link">
+        Configuration reference
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Rotation_Distance.html" class="md-nav__link">
+        Rotation distance
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Config_checks.html" class="md-nav__link">
+        Configuration checks
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_7_4" type="checkbox" id="__nav_7_4" >
+      
+      
+      
+      
+        <label class="md-nav__link" for="__nav_7_4">
+          Bed Level
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Bed Level" data-md-level="2">
+        <label class="md-nav__title" for="__nav_7_4">
+          <span class="md-nav__icon md-icon"></span>
+          Bed Level
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Bed_Level.html" class="md-nav__link">
+        Bed leveling
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Delta_Calibrate.html" class="md-nav__link">
+        Delta calibration
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Probe_Calibrate.html" class="md-nav__link">
+        Probe calibration
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLTouch.html" class="md-nav__link">
+        BL-Touch
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Manual_Level.html" class="md-nav__link">
+        Manual leveling
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Bed_Mesh.html" class="md-nav__link">
+        Bed Mesh
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Endstop_Phase.html" class="md-nav__link">
+        Endstop phase
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Axis_Twist_Compensation.html" class="md-nav__link">
+        Axis Twist Compensation
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_7_5" type="checkbox" id="__nav_7_5" >
+      
+      
+      
+      
+        <label class="md-nav__link" for="__nav_7_5">
+          Resonance Compensation
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Resonance Compensation" data-md-level="2">
+        <label class="md-nav__title" for="__nav_7_5">
+          <span class="md-nav__icon md-icon"></span>
+          Resonance Compensation
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Resonance_Compensation.html" class="md-nav__link">
+        Resonance Compensation
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Measuring_Resonances.html" class="md-nav__link">
+        Measuring Resonances
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Pressure_Advance.html" class="md-nav__link">
+        Pressure advance
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../G-Codes.html" class="md-nav__link">
+        G-Codes
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_7_8" type="checkbox" id="__nav_7_8" >
+      
+      
+      
+      
+        <label class="md-nav__link" for="__nav_7_8">
+          Command templates
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Command templates" data-md-level="2">
+        <label class="md-nav__title" for="__nav_7_8">
+          <span class="md-nav__icon md-icon"></span>
+          Command templates
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Command_Templates.html" class="md-nav__link">
+        Commands templates
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Status_Reference.html" class="md-nav__link">
+        Status reference
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TMC_Drivers.html" class="md-nav__link">
+        TMC drivers
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Multi_MCU_Homing.html" class="md-nav__link">
+        Multiple Micro-controller Homing and Probing
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Slicers.html" class="md-nav__link">
+        Slicers
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Skew_Correction.html" class="md-nav__link">
+        Skew correction
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Exclude_Object.html" class="md-nav__link">
+        Exclude Objects
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Using_PWM_Tools.html" class="md-nav__link">
+        Using PWM tools
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_8" type="checkbox" id="__nav_8" >
+      
+      
+      
+      
+        <label class="md-nav__link" for="__nav_8">
+          Developer Documentation
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Developer Documentation" data-md-level="1">
+        <label class="md-nav__title" for="__nav_8">
+          <span class="md-nav__icon md-icon"></span>
+          Developer Documentation
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Code_Overview.html" class="md-nav__link">
+        Code overview
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Kinematics.html" class="md-nav__link">
+        Kinematics
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Protocol.html" class="md-nav__link">
+        Protocol
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../API_Server.html" class="md-nav__link">
+        API server
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MCU_Commands.html" class="md-nav__link">
+        MCU commands
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CANBUS_protocol.html" class="md-nav__link">
+        CANBUS protocol
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Debugging.html" class="md-nav__link">
+        Debugging
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Benchmarks.html" class="md-nav__link">
+        Benchmarks
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTRIBUTING.html" class="md-nav__link">
+        Contributing to Klipper
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Packaging.html" class="md-nav__link">
+        Packaging Klipper
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_9" type="checkbox" id="__nav_9" >
+      
+      
+      
+      
+        <label class="md-nav__link" for="__nav_9">
+          Device Specific Documents
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Device Specific Documents" data-md-level="1">
+        <label class="md-nav__title" for="__nav_9">
+          <span class="md-nav__icon md-icon"></span>
+          Device Specific Documents
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Example_Configs.html" class="md-nav__link">
+        Example configurations
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDCard_Updates.html" class="md-nav__link">
+        SDCard updates
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RPi_microcontroller.html" class="md-nav__link">
+        RPi microcontroller
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Beaglebone.html" class="md-nav__link">
+        Beaglebone
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Bootloaders.html" class="md-nav__link">
+        Bootloaders
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Bootloader_Entry.html" class="md-nav__link">
+        Bootloader Entry
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CANBUS.html" class="md-nav__link">
+        CANBUS
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CANBUS_Troubleshooting.html" class="md-nav__link">
+        CANBUS Troubleshooting
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TSL1401CL_Filament_Width_Sensor.html" class="md-nav__link">
+        TSL1401CL filament width sensor
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Hall_Filament_Width_Sensor.html" class="md-nav__link">
+        Hall filament width sensor
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Eddy_Probe.html" class="md-nav__link">
+        Eddy Current Inductive probe
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Load_Cell.html" class="md-nav__link">
+        Load Cells
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Sponsors.html" class="md-nav__link">
+        Sponsors
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    Зачем это сделано
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    Установка
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    Конфигурация
+  </a>
+  
+    <nav class="md-nav" aria-label="Конфигурация">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#zbolt_toolchanger" class="md-nav__link">
+    [zbolt_toolchanger]
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zbolt_toolchanger_tool-tn" class="md-nav__link">
+    [zbolt_toolchanger_tool tN]
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    Траектория парковки и захвата
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wipe_gcode" class="md-nav__link">
+    Чистка сопла после загрузки/выгрузки (wipe_gcode)
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    Команды
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#z-" class="md-nav__link">
+    Три Z-параметра, которые легко перепутать
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#z-_1" class="md-nav__link">
+    Калибровка Z-офсета второй головы
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    Сервисный режим
+  </a>
+  
+    <nav class="md-nav" aria-label="Сервисный режим">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    Настройка координат парковки
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    Состояния и матрица аварий
+  </a>
+  
+    <nav class="md-nav" aria-label="Состояния и матрица аварий">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    Разбор аварии
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    Полярность датчиков
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    Как читается состояние датчика
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    Поведение при старте
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#moonraker" class="md-nav__link">
+    Статус для макросов и Moonraker
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    Что удалено из конфигов
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    Типичные проблемы
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    Лицензия
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          <div class="md-content" data-md-component="content">
+            <article class="md-content__inner md-typeset">
+              
+                
+<a href="https://github.com/Klipper3d/klipper/blob/master/docs/zbolt/zbolt_toolchanger.md" title="Edit this page" class="md-content__button md-icon">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25z"/></svg>
+</a>
+
+
+<h1 id="pzbolt_toolchanger-z-bolt-klipper">pzbolt_toolchanger — тулченджер Z-Bolt как расширение Klipper<a class="headerlink" href="#pzbolt_toolchanger-z-bolt-klipper" title="Permanent link">&para;</a></h1>
+<p>Расширение для двухголовых принтеров Z-Bolt с парковками и общим слайдером
+(S300 / S310 / S400 / S600 HT Dual). Заменяет собой всё, что раньше было
+размазано по <code>tools.cfg</code>, <code>homing.cfg</code>, <code>parking.cfg</code> и файлу переменных.</p>
+<p><strong>Что забирает на себя:</strong></p>
+<ul>
+<li>датчики парковок (и, в будущем, датчик слайдера) с опросом в реальном времени;</li>
+<li>состояние тулченджера и матрицу аварийных ситуаций;</li>
+<li>парковку, захват, сцепку, вытирание сопла, буст тока драйверов;</li>
+<li>хоминг с восстановлением состояния;</li>
+<li>офсеты инструментов и калибровку Z-офсета второй головы.</li>
+</ul>
+<p><strong>Файлы:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>klippy/extras/zbolt_toolchanger.py</code></td>
+<td>Модуль</td>
+</tr>
+<tr>
+<td><code>klippy/extras/zbolt_toolchanger_tool.py</code></td>
+<td>Обёртка секций инструментов</td>
+</tr>
+<tr>
+<td><code>docs/zbolt/zbolt_toolchanger.md</code></td>
+<td>Эта документация</td>
+</tr>
+</tbody>
+</table>
+<p>Рабочие примеры конфигурации — <code>klipper-config/zbolt_toolchanger.cfg</code>
+профилей S300/S310/S400/S600 HT Dual в репозитории <code>Config_printer</code>.</p>
+<hr />
+<h2 id="_1">Зачем это сделано<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>В макросах состояние датчика читалось так:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">{%</span> <span class="k">set</span> <span class="nv">Parking0State</span> <span class="o">=</span> <span class="nv">printer</span><span class="o">[</span><span class="s1">&#39;gcode_button t0_parking&#39;</span><span class="o">]</span><span class="nv">.state</span> <span class="cp">%}</span>
+</code></pre></div>
+
+<p>Jinja разворачивает шаблон <strong>в момент постановки команды в очередь</strong>, а хост
+уходит вперёд машины на всю глубину очереди движений (<code>buffer_time_high</code>,
+по умолчанию 2 секунды). Поэтому макрос читал датчик до того, как слайдер
+физически доезжала до парковки. Компенсировали это слепой задержкой
+<code>G4 P2000</code> в <code>T0</code>/<code>T1</code> — она примерно равна глубине буфера, но гонку иногда
+проигрывала, и голова била в парковку.</p>
+<p>Расширение опрашивает датчики только после <code>toolhead.wait_moves()</code>: хост
+синхронизируется с реальным положением, и никакая задержка не нужна.
+Дополнительно каждый фронт датчика приходит колбэком в реактор — за
+миллисекунды и независимо от очереди g-кода, так что неожиданное срабатывание
+обрывает последовательность немедленно.</p>
+<hr />
+<h2 id="_2">Установка<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>Модули входят в состав форка Z-Bolt (<code>klippy/extras/</code>), поэтому отдельно
+ставить ничего не нужно — они приезжают вместе с обновлением прошивки:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/klipper<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>pull
+sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>klipper
+<span class="c1"># в консоли Klipper / Fluidd:</span>
+FIRMWARE_RESTART
+</code></pre></div>
+
+<p>На принтерах Klipper обновляется через <code>update_manager</code> в Moonraker.</p>
+<p>Нужны оба файла: в Klipper имя секции = имя модуля.</p>
+<hr />
+<h2 id="_3">Конфигурация<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h3 id="zbolt_toolchanger"><code>[zbolt_toolchanger]</code><a class="headerlink" href="#zbolt_toolchanger" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>По умолчанию</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>initial_tool</code></td>
+<td><code>0</code></td>
+<td>Инструмент, который берётся при хоминге</td>
+</tr>
+<tr>
+<td><code>sensor_settle_time</code></td>
+<td><code>0.05</code></td>
+<td>Окно стабильности датчика, с. Замена <code>G4 P2000</code></td>
+</tr>
+<tr>
+<td><code>sensor_timeout</code></td>
+<td><code>3.0</code></td>
+<td>Сколько ждать стабильного состояния до аварии F7</td>
+</tr>
+<tr>
+<td><code>verify_retries</code></td>
+<td><code>1</code></td>
+<td>Повторов парковки/захвата при неподтверждении</td>
+</tr>
+<tr>
+<td><code>travel_speed</code></td>
+<td><code>300</code></td>
+<td>Быстрое перемещение, <strong>мм/с</strong> (бывш. <code>speed_fast</code> 18000 / 60)</td>
+</tr>
+<tr>
+<td><code>dock_speed</code></td>
+<td><code>60</code></td>
+<td>Медленный заход в парковку, мм/с (бывш. <code>speed_slow</code> 3600 / 60)</td>
+</tr>
+<tr>
+<td><code>force_speed_factor</code></td>
+<td><code>0</code></td>
+<td>Принудительный <code>M220 S…</code> перед park/get; <code>0</code> — не трогать</td>
+</tr>
+<tr>
+<td><code>z_lift_before_home</code></td>
+<td><code>5</code></td>
+<td>Подъём Z перед хомингом XY, <strong>относительный</strong></td>
+</tr>
+<tr>
+<td><code>z_after_home</code></td>
+<td><code>5</code></td>
+<td>Высота Z после <code>G28 Z</code>, <strong>абсолютная</strong></td>
+</tr>
+<tr>
+<td><code>z_lift_speed</code></td>
+<td><code>15</code></td>
+<td>Скорость Z-перемещений, мм/с</td>
+</tr>
+<tr>
+<td><code>home_axes_order</code></td>
+<td><code>y, x</code></td>
+<td>Порядок хоминга осей</td>
+</tr>
+<tr>
+<td><code>home_z_position</code></td>
+<td>центр стола</td>
+<td>Точка, где хомится Z</td>
+</tr>
+<tr>
+<td><code>after_home_position</code></td>
+<td>—</td>
+<td>Куда отъехать после хоминга</td>
+</tr>
+<tr>
+<td><code>slider_sensor_pin</code></td>
+<td>—</td>
+<td>Датчик наличия головы на слайдере (опционально); сработал = слайдер занят</td>
+</tr>
+<tr>
+<td><code>apply_offset_gcode</code></td>
+<td><code>_SET_GCODE_OFFSET_INTERNAL X={x} Y={y} Z={z}</code></td>
+<td>Как применять офсеты</td>
+</tr>
+<tr>
+<td><code>global_offset_variable</code></td>
+<td><code>z_adjust</code></td>
+<td>Переменная общего Z-офсета (бэбистеп)</td>
+</tr>
+<tr>
+<td><code>service_mode_variable</code></td>
+<td><code>service_mode</code></td>
+<td>Переменная флага сервисного режима</td>
+</tr>
+<tr>
+<td><code>before_change_gcode</code></td>
+<td>—</td>
+<td>Выполняется перед каждой сменой инструмента</td>
+</tr>
+<tr>
+<td><code>after_change_gcode</code></td>
+<td>—</td>
+<td>Выполняется после смены; <strong>в сервисном режиме пропускается</strong></td>
+</tr>
+<tr>
+<td><code>calibrate_temp</code></td>
+<td><code>160</code></td>
+<td>Температура сопел при калибровке офсета</td>
+</tr>
+<tr>
+<td><code>calibrate_stabilize_time</code></td>
+<td><code>60</code></td>
+<td>Термостабилизация перед пробами, с</td>
+</tr>
+<tr>
+<td><code>calibrate_samples</code></td>
+<td><code>3</code></td>
+<td>Число проб на инструмент</td>
+</tr>
+<tr>
+<td><code>on_fault_&lt;код&gt;</code></td>
+<td>см. матрицу</td>
+<td>Реакция на класс аварии</td>
+</tr>
+</tbody>
+</table>
+<h3 id="zbolt_toolchanger_tool-tn"><code>[zbolt_toolchanger_tool tN]</code><a class="headerlink" href="#zbolt_toolchanger_tool-tn" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tool_number</code></td>
+<td>Номер: <code>0</code> → команда <code>T0</code></td>
+</tr>
+<tr>
+<td><code>extruder</code></td>
+<td>Имя экструдера (<code>extruder</code>, <code>extruder1</code>)</td>
+</tr>
+<tr>
+<td><code>dock_sensor_pin</code></td>
+<td>Пин датчика парковки (бывш. <code>[gcode_button tN_parking]</code>); <strong>сработал = голова в этой парковке</strong>, полярность задаётся <code>!</code> в имени пина</td>
+</tr>
+</tbody>
+</table>
+<p>| <code>park_xy</code> | Координаты парковки (бывш. <code>tNx_park</code> / <code>tNy_park</code>) |
+| <code>unpark_xy</code> | Точка выхода; по умолчанию = <code>park_xy</code> |
+| <code>safe_xy</code> | Безопасная точка у парковки (бывш. <code>tNx_safe</code> / <code>tNy_safe</code>). От неё считаются <code>wipe_moves</code>; это не точка загрузки филамента |
+| <code>load_xy</code> | Необязательно. Куда ехать в <code>LOAD_FILAMENT</code> / <code>UNLOAD_FILAMENT</code> (лоток соплесборника). Если нет — как раньше: <code>(safe_x, park_y)</code> |
+| <code>stage_xy</code> | Промежуточная точка перед заходом (S300/S310) |
+| <code>exit_xy</code> | Точка отъезда после захвата |
+| <code>approach_offset</code> | Смещение по X, с которого начинается медленный заход |
+| <code>retreat_speed</code> | <code>slow</code> или <code>fast</code> — скорость отхода после захвата |
+| <code>wipe_moves</code> | Список <code>dx, dy</code> относительно <code>safe_xy</code> — вытирание об сопливчик у парковки. На парковку не влияет <code>wipe_gcode</code>. Если для этой головы есть секция <code>[nozzle_clean tN]</code>, на парковке вместо <code>wipe_moves</code> выполняется она — см. <a href="nozzle_clean.html">nozzle_clean.md</a> |
+| <code>wipe_gcode</code> | Необязательно. Чистка на соплесборнике после <code>LOAD_FILAMENT</code> / <code>UNLOAD_FILAMENT</code> (<code>TOOLCHANGER_WIPE</code>). Старые конфиги без этой строки не меняются. В шаблоне: <code>{retract}</code>, <code>{fast}</code>, <code>{slow}</code>, <code>{tool_number}</code> |
+| <code>coupling</code> | <code>solenoid</code> (S300/S310) или <code>latch</code> (S400/S600) |
+| <code>solenoid_pin</code> | Имя <code>[output_pin]</code> электромагнита |
+| <code>release_delay</code> | Пауза после снятия электромагнита, с (бывш. <code>delay</code>) |
+| <code>release_jerk</code> | Рывок по Y для расцепления защёлки (бывш. <code>tNy_jerk</code>) |
+| <code>release_jerk_speed</code> | Скорость рывка, мм/с |
+| <code>seat_offset_xy</code> | Точка «дожима» головы (бывш. <code>_PUSH_EXTRUDER</code>) |
+| <code>seat_jerk</code>, <code>seat_return_speed</code> | Параметры дожима |
+| <code>current_boost</code> | Множитель тока X/Y на медленных участках; <code>0</code> — не менять |
+| <code>current_boost_phase</code> | <code>park</code>, <code>get</code> или <code>both</code> |
+| <code>offset_x_variable</code>, <code>offset_y_variable</code>, <code>offset_z_variable</code> | Имена переменных офсетов в <code>save_variables</code> |
+| <code>park_gcode</code>, <code>get_gcode</code> | Полная замена траектории своим g-кодом (необязательно) |
+| <code>before_change_gcode</code> | Необязательно. Свой g-код этого инструмента перед сменой на него (<code>T0</code> / <code>TOOLCHANGER_SELECT</code>). Общий <code>before_change_gcode</code> секции <code>[zbolt_toolchanger]</code> при этом тоже выполняется |
+| <code>after_change_gcode</code> | Необязательно. Свой g-код после того, как этот инструмент выбран и офсеты применены. В сервисном режиме пропускается, как и общий <code>after_change_gcode</code>. В шаблоне есть <code>{tool_number}</code> |</p>
+<p>Офсеты намеренно остаются в файле переменных: их правят при настройке
+принтера, и расширение перечитывает их на каждой смене инструмента, без
+рестарта. Вся парковочная геометрия, наоборот, живёт здесь.</p>
+<p>Порядок при <code>T0</code> / <code>TOOLCHANGER_SELECT</code>: общий <code>before_change_gcode</code>,
+затем <code>before_change_gcode</code> выбранного инструмента, смена, затем его
+<code>after_change_gcode</code>, затем общий <code>after_change_gcode</code>. Пример выбора
+катушки Spoolman для T0:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[zbolt_toolchanger_tool t0]</span>
+<span class="na">after_change_gcode</span><span class="o">:</span>
+<span class="w">    </span><span class="na">{% if printer.save_variables.variables.spoolman_t0 %}</span>
+<span class="w">    </span><span class="na">SET_ACTIVE_SPOOL TOOL</span><span class="o">=</span><span class="s">0 ID={printer.save_variables.variables.spoolman_t0}</span>
+<span class="w">    </span><span class="na">{% else %}</span>
+<span class="w">    </span><span class="na">CLEAR_ACTIVE_SPOOL TOOL</span><span class="o">=</span><span class="s">0</span>
+<span class="w">    </span><span class="na">{% endif %}</span>
+</code></pre></div>
+
+<h3 id="_4">Траектория парковки и захвата<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>Порядок фиксирован, необязательные шаги пропускаются:</p>
+<div class="highlight"><pre><span></span><code>ПАРКОВКА                              ЗАХВАТ
+  stage_xy                              сцепка armed (solenoid ON)
+  safe_xy                               unpark_x, safe_y     быстро
+  wipe_moves (от safe_xy)*              park_xy              медленно
+  safe_x, unpark_y                      защёлкивание (рывок)
+  park_x + approach_offset              safe_x, unpark_y     retreat_speed
+  park_xy               медленно        exit_xy              быстро
+  расцепление
+  unpark_x, safe_y      медленно
+</code></pre></div>
+
+<p>* Если у головы есть секция <code>[nozzle_clean tN]</code>, этот шаг выполняет она
+(чистка о силиконовую полоску в контейнере, <a href="nozzle_clean.html">nozzle_clean.md</a>)
+вместо <code>wipe_moves</code>; без секции ничего не меняется. Выключается в конфиге:
+<code>nozzle_clean_on_park: False</code> в <code>[zbolt_toolchanger]</code> (все головы) или
+<code>on_park: False</code> в секции <code>[nozzle_clean tN]</code> (одна голова), тогда парковка
+снова едет <code>wipe_moves</code>. Временно, до перезапуска, — командой
+<code>TOOLCHANGER_NOZZLE_CLEAN ENABLE=0</code>. После чистки голова
+стоит в <code>clean_nozzle_front</code>, следующий шаг — <code>(safe_x, unpark_y)</code>. Высоту Z
+для чистки модуль не трогает: задайте её в <code>before_change_gcode</code> головы.</p>
+<p>Если этого не хватает — задайте <code>park_gcode</code> / <code>get_gcode</code>; в шаблон
+передаются <code>{park_x}</code>, <code>{park_y}</code>, <code>{unpark_x}</code>, <code>{unpark_y}</code>, <code>{safe_x}</code>,
+<code>{safe_y}</code>, <code>{tool_number}</code>, <code>{fast}</code> и <code>{slow}</code> (последние два — в мм/мин,
+готовые для <code>F</code>).</p>
+<h3 id="wipe_gcode">Чистка сопла после загрузки/выгрузки (<code>wipe_gcode</code>)<a class="headerlink" href="#wipe_gcode" title="Permanent link">&para;</a></h3>
+<p>Парковка по-прежнему всегда едет <code>wipe_moves</code> от <code>safe_xy</code> (сопливчик у
+дока). Соплесборник Bambu/Qidi к смене инструмента не относится.</p>
+<p>Чтобы включить чистку после <code>LOAD_FILAMENT</code> / <code>UNLOAD_FILAMENT</code>, добавьте
+<code>wipe_gcode</code> на <strong>каждый</strong> инструмент: у левой и правой головы свои лотки
+и свои координаты. Без этой строки <code>TOOLCHANGER_WIPE</code> — no-op, поведение
+старых Dual не меняется.</p>
+<div class="highlight"><pre><span></span><code><span class="k">[zbolt_toolchanger_tool t0]</span>
+<span class="na">wipe_gcode</span><span class="o">:</span>
+<span class="w">    </span><span class="na">NOZZLE_WIPE_T0 RETRACT</span><span class="o">=</span><span class="s">{retract}</span>
+
+<span class="k">[zbolt_toolchanger_tool t1]</span>
+<span class="na">wipe_gcode</span><span class="o">:</span>
+<span class="w">    </span><span class="na">NOZZLE_WIPE_T1 RETRACT</span><span class="o">=</span><span class="s">{retract}</span>
+</code></pre></div>
+
+<p>Вместо самописных макросов <code>NOZZLE_WIPE_T0/T1</code> можно вызвать готовую
+чистку о полоску с рандомизацией траектории
+(<code>wipe_gcode: NOZZLE_CLEAN TOOL={tool_number} RETRACT={10 if retract else 0}</code>),
+подробности в <a href="nozzle_clean.html">nozzle_clean.md</a>.</p>
+<p><code>LOAD_FILAMENT</code> вызывает <code>TOOLCHANGER_WIPE RETRACT=1</code> у активной головы,
+<code>UNLOAD_FILAMENT</code> — без втягивания. <code>{retract}</code> пробрасывается в макрос
+этого инструмента.</p>
+<p>Последовательность одна и та же, точки разные (свои мм с CAD):</p>
+<ol>
+<li>Точка 1 — заезд в лоток этой головы.</li>
+<li>Если <code>RETRACT=1</code> — втянуть 10 мм на 30 мм/с.</li>
+<li>Точка 2 — очиститель: подъехать, 10 мм назад, подъехать, 10 мм назад,
+  затем на высокой скорости заехать за очиститель.</li>
+<li>Точка 3 — силиконовая щётка: всю длину вперёд и назад.</li>
+<li>Обратно в точку 1.</li>
+</ol>
+<p>Координаты живут в <code>NOZZLE_WIPE_T0</code> / <code>NOZZLE_WIPE_T1</code>, траектория — в
+общем <code>_NOZZLE_WIPE</code> (<code>p2_back_*</code> — 10 мм от очистителя, <code>p2_past_*</code> — за
+ним):</p>
+<div class="highlight"><pre><span></span><code><span class="k">[gcode_macro NOZZLE_WIPE_T0]</span>
+<span class="na">variable_p1_x</span><span class="o">:</span><span class="w"> </span><span class="s">0</span>
+<span class="na">variable_p1_y</span><span class="o">:</span><span class="w"> </span><span class="s">0</span>
+<span class="na">variable_p2_x</span><span class="o">:</span><span class="w"> </span><span class="s">0</span>
+<span class="na">variable_p2_y</span><span class="o">:</span><span class="w"> </span><span class="s">0</span>
+<span class="na">variable_p2_back_x</span><span class="o">:</span><span class="w"> </span><span class="s">0</span>
+<span class="na">variable_p2_back_y</span><span class="o">:</span><span class="w"> </span><span class="s">0</span>
+<span class="na">variable_p2_past_x</span><span class="o">:</span><span class="w"> </span><span class="s">0</span>
+<span class="na">variable_p2_past_y</span><span class="o">:</span><span class="w"> </span><span class="s">0</span>
+<span class="na">variable_p3_a_x</span><span class="o">:</span><span class="w"> </span><span class="s">0</span>
+<span class="na">variable_p3_a_y</span><span class="o">:</span><span class="w"> </span><span class="s">0</span>
+<span class="na">variable_p3_b_x</span><span class="o">:</span><span class="w"> </span><span class="s">0</span>
+<span class="na">variable_p3_b_y</span><span class="o">:</span><span class="w"> </span><span class="s">0</span>
+<span class="na">variable_wipe_z</span><span class="o">:</span><span class="w"> </span><span class="s">0.4</span>
+<span class="na">gcode</span><span class="o">:</span>
+<span class="w">    </span><span class="na">_NOZZLE_WIPE SRC</span><span class="o">=</span><span class="s">NOZZLE_WIPE_T0 RETRACT={params.RETRACT|default(0)}</span>
+
+<span class="k">[gcode_macro NOZZLE_WIPE_T1]</span>
+<span class="na">variable_p1_x</span><span class="o">:</span><span class="w"> </span><span class="s">0</span>
+<span class="na">variable_p1_y</span><span class="o">:</span><span class="w"> </span><span class="s">0</span>
+<span class="na">variable_p2_x</span><span class="o">:</span><span class="w"> </span><span class="s">0</span>
+<span class="na">variable_p2_y</span><span class="o">:</span><span class="w"> </span><span class="s">0</span>
+<span class="na">variable_p2_back_x</span><span class="o">:</span><span class="w"> </span><span class="s">0</span>
+<span class="na">variable_p2_back_y</span><span class="o">:</span><span class="w"> </span><span class="s">0</span>
+<span class="na">variable_p2_past_x</span><span class="o">:</span><span class="w"> </span><span class="s">0</span>
+<span class="na">variable_p2_past_y</span><span class="o">:</span><span class="w"> </span><span class="s">0</span>
+<span class="na">variable_p3_a_x</span><span class="o">:</span><span class="w"> </span><span class="s">0</span>
+<span class="na">variable_p3_a_y</span><span class="o">:</span><span class="w"> </span><span class="s">0</span>
+<span class="na">variable_p3_b_x</span><span class="o">:</span><span class="w"> </span><span class="s">0</span>
+<span class="na">variable_p3_b_y</span><span class="o">:</span><span class="w"> </span><span class="s">0</span>
+<span class="na">variable_wipe_z</span><span class="o">:</span><span class="w"> </span><span class="s">0.4</span>
+<span class="na">gcode</span><span class="o">:</span>
+<span class="w">    </span><span class="na">_NOZZLE_WIPE SRC</span><span class="o">=</span><span class="s">NOZZLE_WIPE_T1 RETRACT={params.RETRACT|default(0)}</span>
+
+<span class="k">[gcode_macro _NOZZLE_WIPE]</span>
+<span class="na">gcode</span><span class="o">:</span>
+<span class="w">    </span><span class="na">{% set m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">printer[&quot;gcode_macro &quot; ~ params.SRC] %}</span>
+<span class="w">    </span><span class="na">{% set retract</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">params.RETRACT|default(0)|int %}</span>
+<span class="w">    </span><span class="na">G90</span>
+<span class="w">    </span><span class="na">G1 Z{m.wipe_z} F900</span>
+<span class="w">    </span><span class="na">G1 X{m.p1_x} Y{m.p1_y} F18000</span>
+<span class="w">    </span><span class="na">{% if retract %}</span>
+<span class="w">        </span><span class="na">G91</span>
+<span class="w">        </span><span class="na">G1 E-10 F1800</span>
+<span class="w">        </span><span class="na">G90</span>
+<span class="w">    </span><span class="na">{% endif %}</span>
+<span class="w">    </span><span class="na">G1 X{m.p2_x} Y{m.p2_y} F3600</span>
+<span class="w">    </span><span class="na">G1 X{m.p2_back_x} Y{m.p2_back_y} F3600</span>
+<span class="w">    </span><span class="na">G1 X{m.p2_x} Y{m.p2_y} F3600</span>
+<span class="w">    </span><span class="na">G1 X{m.p2_back_x} Y{m.p2_back_y} F3600</span>
+<span class="w">    </span><span class="na">G1 X{m.p2_past_x} Y{m.p2_past_y} F18000</span>
+<span class="w">    </span><span class="na">G1 X{m.p3_a_x} Y{m.p3_a_y} F18000</span>
+<span class="w">    </span><span class="na">G1 X{m.p3_b_x} Y{m.p3_b_y} F3600</span>
+<span class="w">    </span><span class="na">G1 X{m.p3_a_x} Y{m.p3_a_y} F3600</span>
+<span class="w">    </span><span class="na">G1 X{m.p1_x} Y{m.p1_y} F18000</span>
+</code></pre></div>
+
+<p><code>LOAD_FILAMENT</code> / <code>UNLOAD_FILAMENT</code> подъезжают к <code>load_x</code> / <code>load_y</code>
+и вызывают <code>TOOLCHANGER_WIPE</code> после движения филамента и
+<code>RESTORE_GCODE_STATE</code>.</p>
+<hr />
+<h2 id="_5">Команды<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T0</code>, <code>T1</code></td>
+<td>Выбор инструмента. Регистрируются модулем, макросов быть не должно</td>
+</tr>
+<tr>
+<td><code>TOOLCHANGER_SELECT TOOL=n [FORCE=1]</code></td>
+<td>То же явно; <code>FORCE=1</code> — повторить смену</td>
+</tr>
+<tr>
+<td><code>TOOLCHANGER_PARK [TOOL=n]</code></td>
+<td>Поставить инструмент в парковку</td>
+</tr>
+<tr>
+<td><code>TOOLCHANGER_PICKUP TOOL=n</code></td>
+<td>Забрать инструмент</td>
+</tr>
+<tr>
+<td><code>TOOLCHANGER_HOME</code></td>
+<td>Хоминг с восстановлением. Только из <code>[homing_override]</code></td>
+</tr>
+<tr>
+<td><code>TOOLCHANGER_STATUS</code></td>
+<td>Показать состояние</td>
+</tr>
+<tr>
+<td><code>TOOLCHANGER_QUERY_SENSORS</code></td>
+<td>Мгновенный опрос датчиков</td>
+</tr>
+<tr>
+<td><code>TOOLCHANGER_SET_STATE TOOL=n|NONE</code></td>
+<td>Задать состояние вручную при разборе аварии</td>
+</tr>
+<tr>
+<td><code>TOOLCHANGER_RELEASE</code> / <code>TOOLCHANGER_COUPLE</code></td>
+<td>Расцепить / сцепить</td>
+</tr>
+<tr>
+<td><code>TOOLCHANGER_CALIBRATE_OFFSET [TOOL=1] [TEMP=] [SAMPLES=] [STABILIZE=]</code></td>
+<td>Калибровка Z-офсета второй головы</td>
+</tr>
+<tr>
+<td><code>TOOLCHANGER_SAVE_ADJUST</code></td>
+<td>Сохранить подстройку Z с учётом офсета активной головы; вызывается из обёртки <code>SET_GCODE_OFFSET</code></td>
+</tr>
+<tr>
+<td><code>TOOLCHANGER_SERVICE_MODE [ENABLE=1|0]</code></td>
+<td>Сервисный режим настройки; без параметра показывает текущий</td>
+</tr>
+<tr>
+<td><code>TOOLCHANGER_NOZZLE_CLEAN [ENABLE=1|0]</code></td>
+<td>Чистка сопла при парковке (<code>[nozzle_clean tN]</code>) вкл/выкл <strong>до перезапуска</strong>; постоянно — <code>nozzle_clean_on_park</code> в конфиге. Выкл — вернуться к <code>wipe_moves</code>. Без параметра показывает текущее</td>
+</tr>
+<tr>
+<td><code>TOOLCHANGER_GOTO TOOL=n POINT=park|unpark|safe|stage|exit [SPEED=]</code></td>
+<td>Подъехать к точке парковки</td>
+</tr>
+<tr>
+<td><code>TOOLCHANGER_WIPE [TOOL=n] [RETRACT=0|1]</code></td>
+<td>Чистка после load/unload. Без <code>wipe_gcode</code> — no-op. <code>RETRACT=1</code> после загрузки</td>
+</tr>
+<tr>
+<td><code>TOOLCHANGER_SET_DOCK TOOL=n POINT=… [X= Y=]</code></td>
+<td>Записать координату точки (затем <code>SAVE_CONFIG</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><code>[homing_override]</code> сводится к одной строке:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[homing_override]</span>
+<span class="na">gcode</span><span class="o">:</span>
+<span class="w">  </span><span class="na">TOOLCHANGER_HOME</span>
+<span class="na">set_position_z</span><span class="o">:</span><span class="w"> </span><span class="s">0</span>
+</code></pre></div>
+
+<p><code>TOOLCHANGER_HOME</code> вызывает вложенные <code>G28 X/Y/Z</code>, которые Klipper внутри
+override направляет на настоящий хоминг. Вне override команду вызывать
+нельзя — получится рекурсия.</p>
+<hr />
+<h2 id="z-">Три Z-параметра, которые легко перепутать<a class="headerlink" href="#z-" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Что</th>
+<th>Где живёт</th>
+<th>Кто меняет</th>
+<th>Смысл</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>z_offset</code> в <code>[probe]</code></td>
+<td><code>bed.cfg</code>, секция <code>[probe]</code></td>
+<td>системный, не трогаем</td>
+<td>Смещение датчика относительно сопла</td>
+</tr>
+<tr>
+<td><code>z_adjust</code></td>
+<td>файл переменных</td>
+<td>оператор через <code>SET_GCODE_OFFSET</code> при печати</td>
+<td>Подстройка первого слоя, <strong>общая для обеих голов</strong>: переносится между T0 и T1</td>
+</tr>
+<tr>
+<td><code>t1_z_offset</code></td>
+<td>файл переменных</td>
+<td><code>TOOLCHANGER_CALIBRATE_OFFSET</code></td>
+<td>Разница высот между головами: хотенды не встают одинаково</td>
+</tr>
+</tbody>
+</table>
+<p>Итоговый офсет: на <strong>T0</strong> применяется <code>t0offset + z_adjust</code>, на <strong>T1</strong> —
+<code>t1_z_offset + z_adjust</code>. То есть подстройка первого слоя сохраняется при
+смене головы, а межголовая разница добавляется только для второй.</p>
+<p>Переменная раньше называлась <code>offset_z</code>, а на части машин — <code>z_offset</code>, что
+путалось с <code>z_offset</code> у <code>[probe]</code>. При обновлении такой машины переименуйте
+ключ в файле переменных, иначе подстройка обнулится:</p>
+<div class="highlight"><pre><span></span><code>z_offset = -0.13   -&gt;   z_adjust = -0.13
+</code></pre></div>
+
+<hr />
+<h2 id="z-_1">Калибровка Z-офсета второй головы<a class="headerlink" href="#z-_1" title="Permanent link">&para;</a></h2>
+<p><code>TOOLCHANGER_CALIBRATE_OFFSET</code> меряет <strong>разницу высот сопел</strong>, и меряет её так,
+чтобы никакой посторонний офсет в результат не попал:</p>
+<ol>
+<li>Один <code>G28</code> на обе пробы. Хоминг между измерениями сбросил бы общий ноль,
+  ради которого всё и делается.</li>
+<li>Прогрев обеих голов до <code>TEMP</code> и термостабилизация — холодное и горячее
+  сопло стоят на разной высоте.</li>
+<li>Проба опорной головой, затем калибруемой — <strong>в одной физической точке</strong>.
+  Переезд выполняется g-кодом, а не в координатах кинематики: собственный
+   X/Y-офсет головы применён как gcode-офсет, поэтому сопло каждой головы
+   встаёт на одно и то же место стола.</li>
+<li>Результат — разность двух измерений.</li>
+</ol>
+<p>Разность отменяет всё общее для обеих проб: <code>z_offset</code> самой пробы, снос
+хоминга, форму стола под этой точкой и поправку <code>axis_twist_compensation</code>.
+Не влияют и <code>z_adjust</code> с прежним значением <code>t1_z_offset</code> — пробы идут в
+координатах кинематики, а gcode-офсет на срабатывание датчика не действует.</p>
+<p>В консоль выводятся оба измерения, чтобы результат можно было проверить
+глазами:</p>
+<div class="highlight"><pre><span></span><code>[+] T0: z=-1.000, T1: z=-0.850 -&gt; офсет T1 = 0.150 мм
+</code></pre></div>
+
+<p>Если разность выглядит неправдоподобно — смотрите на сами измерения, а не
+на итог: разъехавшиеся <code>z</code> опорной головы между запусками означают проблему
+с хомингом или пробой, а не с офсетом.</p>
+<hr />
+<h2 id="_6">Сервисный режим<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p>Нужен при сборке и настройке принтера, когда парковки ещё не выставлены и
+головы снимают руками. Включается <code>TOOLCHANGER_SERVICE_MODE ENABLE=1</code>,
+состояние хранится в файле переменных и переживает <code>FIRMWARE_RESTART</code>.</p>
+<p>Что меняется:</p>
+<ul>
+<li><code>**after_change_gcode</code> не выполняется** — ни общий, ни у инструмента. На машинах, где компенсация
+перекоса включается этим хуком, она остаётся выключенной: <code>SET_SKEW</code>
+сдвигает координаты парковок, и настраивать их под включённой
+компенсацией бессмысленно</li>
+<li><strong>Аварии только предупреждают.</strong> Реакции <code>pause</code>, <code>error</code> и <code>shutdown</code>
+понижаются до <code>warn</code>, чтобы сборщик мог снимать и ставить головы руками</li>
+<li><strong>Хоминг не забирает инструмент.</strong> Оси XY хомятся, Z — только если голова
+уже на слайдере; если слайдер пуста, Z пропускается с сообщением</li>
+</ul>
+<h3 id="_7">Настройка координат парковки<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>TOOLCHANGER_SERVICE_MODE ENABLE=1
+G28                                   ; XY захомятся, голову никто не возьмёт
+TOOLCHANGER_GOTO TOOL=0 POINT=safe    ; подъехать к безопасной точке
+TOOLCHANGER_GOTO TOOL=0 POINT=park    ; медленно, dock_speed
+; подвигать слайдер руками / джогом, поймать правильное место
+TOOLCHANGER_SET_DOCK TOOL=0 POINT=park     ; записать текущую позицию
+SAVE_CONFIG                                ; сохранить в zbolt_toolchanger.cfg
+...
+TOOLCHANGER_SERVICE_MODE ENABLE=0
+</code></pre></div>
+
+<p><code>TOOLCHANGER_SET_DOCK</code> без <code>X</code>/<code>Y</code> берёт текущую позицию слайдера; можно
+задать числа явно. Значение попадает в автосохраняемый блок конфига по
+<code>SAVE_CONFIG</code>, файл руками править не нужно.</p>
+<hr />
+<h2 id="_8">Состояния и матрица аварий<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p>Валидные состояния покоя:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>T0</th>
+<th>T1</th>
+<th>Слайдер</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>R1</strong></td>
+<td>парковка</td>
+<td>парковка</td>
+<td>пуста</td>
+</tr>
+<tr>
+<td><strong>R2</strong></td>
+<td>слайдер</td>
+<td>парковка</td>
+<td>занята</td>
+</tr>
+<tr>
+<td><strong>R3</strong></td>
+<td>парковка</td>
+<td>слайдер</td>
+<td>занята</td>
+</tr>
+</tbody>
+</table>
+<p>Всё остальное — авария. Реакция каждого класса настраивается:
+<code>ignore</code> (не реагировать), <code>warn</code> (сообщение), <code>pause</code> (ошибка + <code>PAUSE</code>,
+если идёт печать), <code>error</code> (ошибка команды), <code>shutdown</code> (аварийный останов).</p>
+<table>
+<thead>
+<tr>
+<th>Код</th>
+<th>Когда возникает</th>
+<th>Нужен датчик слайдера</th>
+<th>По умолчанию</th>
+<th>Что делать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>both_undocked</code></td>
+<td>Обе головы вне парковок</td>
+<td>нет</td>
+<td><code>pause</code></td>
+<td>Снять головы, поставить обе в парковки вручную, <code>FIRMWARE_RESTART</code></td>
+</tr>
+<tr>
+<td><code>head_lost</code></td>
+<td>Голова не в парковке и не на слайдере</td>
+<td><strong>да</strong></td>
+<td><code>pause</code></td>
+<td>Голова упала или отцепилась. Осмотреть механику, вернуть в парковку</td>
+</tr>
+<tr>
+<td><code>slider_unexpected</code></td>
+<td>Обе в парковках, но слайдер занята</td>
+<td><strong>да</strong></td>
+<td><code>pause</code></td>
+<td>На слайдере посторонний предмет либо залип датчик</td>
+</tr>
+<tr>
+<td><code>park_failed</code></td>
+<td>После парковки датчик не подтвердил постановку</td>
+<td>нет</td>
+<td><code>pause</code></td>
+<td>Проверить координаты парковки, сцепку, датчик. Автоповтор — <code>verify_retries</code></td>
+</tr>
+<tr>
+<td><code>get_failed</code></td>
+<td>После захвата датчик всё ещё «в парковке»</td>
+<td>нет</td>
+<td><code>pause</code></td>
+<td>То же: голова не снялась с парковки</td>
+</tr>
+<tr>
+<td><code>unexpected_edge</code></td>
+<td>Датчик сработал вне смены инструмента</td>
+<td>нет</td>
+<td><code>pause</code></td>
+<td>Голова отцепилась на ходу либо дребезг проводки</td>
+</tr>
+<tr>
+<td><code>sensor_unstable</code></td>
+<td>Состояние не стабилизировалось за <code>sensor_timeout</code></td>
+<td>нет</td>
+<td><code>error</code></td>
+<td>Дребезг, обрыв, плохой контакт</td>
+</tr>
+<tr>
+<td><code>startup</code></td>
+<td>При старте состояние не соответствует R1–R3</td>
+<td>нет</td>
+<td><code>error</code></td>
+<td>Хоминг заблокирован; привести головы в порядок или <code>TOOLCHANGER_SET_STATE</code></td>
+</tr>
+<tr>
+<td><code>change_while_unhomed</code></td>
+<td>Смена инструмента без хоминга</td>
+<td>нет</td>
+<td><code>ignore</code></td>
+<td>Выполняется автоматический <code>G28</code></td>
+</tr>
+<tr>
+<td><code>wrong_tool_active</code></td>
+<td>Активный экструдер не совпал с датчиками</td>
+<td>нет</td>
+<td><code>warn</code></td>
+<td>Расширение поправит само</td>
+</tr>
+</tbody>
+</table>
+<p>Пример ужесточения реакции:</p>
+<div class="highlight"><pre><span></span><code><span class="na">on_fault_both_undocked</span><span class="o">:</span><span class="w"> </span><span class="s">shutdown</span>
+<span class="na">on_fault_head_lost</span><span class="o">:</span><span class="w"> </span><span class="s">shutdown</span>
+</code></pre></div>
+
+<h3 id="_9">Разбор аварии<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<ol>
+<li><code>TOOLCHANGER_QUERY_SENSORS</code> — что реально видят датчики.</li>
+<li>Привести головы в одно из состояний R1–R3 руками.</li>
+<li><code>TOOLCHANGER_STATUS</code> — убедиться, что состояние распозналось.</li>
+<li>Если датчик врёт, а ехать надо: <code>TOOLCHANGER_SET_STATE TOOL=0</code> (или <code>NONE</code>).</li>
+<li><code>G28</code>.</li>
+</ol>
+<hr />
+<h2 id="_10">Полярность датчиков<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<p>Задаётся только именем пина, как у любого концевика Klipper: <code>^</code> —
+подтяжка, <code>!</code> — инверсия. Отдельных опций вида «какое состояние считать
+нажатым» нет.</p>
+<p>Смысл сработавшего датчика:</p>
+<table>
+<thead>
+<tr>
+<th>Датчик</th>
+<th>Сработал</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dock_sensor_pin</code></td>
+<td>Голова <strong>в этой парковке</strong></td>
+</tr>
+<tr>
+<td><code>slider_sensor_pin</code></td>
+<td>Слайдер <strong>занят</strong> головой</td>
+</tr>
+</tbody>
+</table>
+<p>На машинах Z-Bolt концевик парковки размыкается, когда голова в парковке,
+поэтому пин пишется с инверсией:</p>
+<div class="highlight"><pre><span></span><code><span class="na">dock_sensor_pin</span><span class="o">:</span><span class="w"> </span><span class="s">^!PA1</span>
+</code></pre></div>
+
+<p><code>TOOLCHANGER_QUERY_SENSORS</code> печатает и электрическое состояние, и смысл:</p>
+<div class="highlight"><pre><span></span><code>датчик парковки T0: не сработал — голова на слайдере
+датчик парковки T1: сработал — голова в парковке
+</code></pre></div>
+
+<hr />
+<h2 id="_11">Как читается состояние датчика<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h2>
+<p>MCU присылает состояние кнопки <strong>только при изменении</strong> относительно нуля,
+с которого начинает. Поэтому датчик, разомкнутый в момент загрузки, не
+присылает вообще ничего: голова, стоящая в своей парковке, «молчит».</p>
+<p>Расширение поэтому считает неотрапортованный датчик разомкнутым
+(<code>RELEASED</code>) — ровно так же ведёт себя штатный <code>gcode_button</code>. Ждать доклада
+нельзя: принтер завис бы на старте на той голове, которая в парковке.</p>
+<p>Обратная сторона: оборванный провод датчика неотличим от «голова в
+парковке». Проверять — командой <code>TOOLCHANGER_QUERY_SENSORS</code> с нажатием
+датчика рукой.</p>
+<hr />
+<h2 id="_12">Поведение при старте<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
+<p>Через секунду после <code>klippy:ready</code> расширение опрашивает датчики, определяет
+состояние <strong>по железу</strong> (а не по сохранённому значению), активирует
+соответствующий экструдер без единого движения и печатает в консоль:</p>
+<div class="highlight"><pre><span></span><code>[+] Тулченджер: активная голова T0 (T0 — слайдер, T1 — парковка). Активный экструдер: extruder
+</code></pre></div>
+
+<p>Если состояние не распознано — печатается ошибка и хоминг блокируется.</p>
+<hr />
+<h2 id="moonraker">Статус для макросов и Moonraker<a class="headerlink" href="#moonraker" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="cp">{%</span> <span class="k">set</span> <span class="nv">tc</span> <span class="o">=</span> <span class="nv">printer</span><span class="o">[</span><span class="s1">&#39;zbolt_toolchanger&#39;</span><span class="o">]</span> <span class="cp">%}</span>
+<span class="cp">{{</span> <span class="nv">tc.active_tool</span> <span class="cp">}}</span><span class="x">          </span><span class="c">{# 0, 1 или None #}</span>
+<span class="cp">{{</span> <span class="nv">tc.state</span> <span class="cp">}}</span><span class="x">                </span><span class="c">{# ok / fault / unknown #}</span>
+<span class="cp">{{</span> <span class="nv">tc.fault</span> <span class="cp">}}</span><span class="x">                </span><span class="c">{# код аварии или &#39;&#39; #}</span>
+<span class="cp">{{</span> <span class="nv">tc.phase</span> <span class="cp">}}</span><span class="x">                </span><span class="c">{# idle / park / pickup / homing #}</span>
+<span class="cp">{{</span> <span class="nv">tc.slider_occupied</span> <span class="cp">}}</span><span class="x">    </span><span class="c">{# True / False / None #}</span>
+<span class="cp">{{</span> <span class="nv">tc.tools.t0.docked</span> <span class="cp">}}</span>
+<span class="cp">{{</span> <span class="nv">tc.tools.t1.park_x</span> <span class="cp">}}</span><span class="x"> </span><span class="cp">{{</span> <span class="nv">tc.tools.t1.safe_y</span> <span class="cp">}}</span>
+<span class="cp">{{</span> <span class="nv">tc.tools.t0.exit_x</span> <span class="cp">}}</span><span class="x"> </span><span class="cp">{{</span> <span class="nv">tc.tools.t0.exit_y</span> <span class="cp">}}</span><span class="x">   </span><span class="c">{# exit_xy; без него — safe_xy #}</span>
+</code></pre></div>
+
+<p>Геометрия парковок опубликована именно поэтому: <code>LOAD_FILAMENT</code> и
+<code>UNLOAD_FILAMENT</code> на S400/S600 берут <code>load_x</code> / <code>load_y</code> (или, если
+<code>load_xy</code> не задан, прежнюю пару <code>safe_x</code> + <code>park_y</code>), а не координаты
+из файла переменных. <code>safe_xy</code> для загрузки не сдвигайте: от него парковка
+едет <code>wipe_moves</code> к сопливчику у дока.</p>
+<hr />
+<h2 id="_13">Что удалено из конфигов<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h2>
+<p>Макросы: <code>_PARK_EXTRUDER</code>, <code>_PARK_EXTRUDER0/1</code>, <code>_GET_EXTRUDER</code>,
+<code>_GET_EXTRUDER0/1</code>, <code>_PUSH_EXTRUDER0/1</code>, <code>_jerk_extruder</code>, <code>_jerk_extruder1</code>,
+<code>_z_jerk</code>, <code>_SOL_ON</code>, <code>_SOL_OFF</code>, <code>CHECK_PARK0</code>, <code>CHECK_PARK1</code>,
+<code>_START_CHECK0</code>, <code>PARKING_STATE</code>, <code>HOMING</code>, <code>_CHECK_PARK_HOME</code>, <code>T0</code>, <code>T1</code>,
+<code>Zoffset</code>, <code>_GT1</code>; секции <code>[gcode_button t0_parking]</code> и <code>[gcode_button t1_parking]</code>; файл <code>parking.cfg</code> целиком.</p>
+<p>Переменные: <code>t0x_park</code>, <code>t0y_park</code>, <code>t0x_unpark</code>, <code>t0y_unpark</code>, <code>t0x_safe</code>,
+<code>t0y_safe</code>, <code>t0y_jerk</code> и их <code>t1</code>-аналоги, <code>speed_fast</code>, <code>speed_slow</code>,
+<code>delay</code>, <code>start_check</code>, <code>t0parking_state</code>, <code>t1parking_state</code>, <code>z_offset</code>.</p>
+<p>Остаются в файле переменных: <code>t0offset</code>, <code>t1_x_offset</code>, <code>t1_y_offset</code>,
+<code>t1_z_offset</code>, <code>offset_z</code>.</p>
+<p>Для совместимости с кнопками KlipperScreen в <code>zbolt_toolchanger.cfg</code> оставлены тонкие
+макросы-алиасы <code>Zoffset</code> → <code>TOOLCHANGER_CALIBRATE_OFFSET</code> и <code>PARKING_STATE</code>
+→ <code>TOOLCHANGER_STATUS</code>.</p>
+<hr />
+<h2 id="_14">Типичные проблемы<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
+<ol>
+<li><code>**Unknown config object 'zbolt_toolchanger'**</code> — модули не лежат в
+  <code>~/klipper/klippy/extras/</code> или не сделан <code>FIRMWARE_RESTART</code>.</li>
+<li><code>**Command T0 already registered**</code> — где-то остался <code>[gcode_macro T0]</code>.
+  Команду регистрирует расширение, макрос надо удалить.</li>
+<li><strong>Головы едут не туда</strong> — сверьте <code>park_xy</code> / <code>safe_xy</code> с прежними
+  значениями из <code>toolchanger-settings.cfg</code>; в новом конфиге <code>safe_xy</code>
+   задаётся числом, а не вычисляется как <code>park + 55</code>.</li>
+<li><strong>Датчики всегда «в парковке» или всегда «на слайдере»</strong> — перепутана
+  полярность пина. На машинах Z-Bolt концевик размыкается при голове в
+   парковке, поэтому нужен <code>!</code>: <code>dock_sensor_pin: ^!PA1</code>.</li>
+<li><strong>Офсеты уезжают на каждой смене</strong> — <code>apply_offset_gcode</code> должен вызывать
+  <code>_SET_GCODE_OFFSET_INTERNAL</code>, а не <code>SET_GCODE_OFFSET</code>: последний
+   переопределён в <code>bed.cfg</code> и записывает дельту в <code>offset_z</code>.</li>
+<li><code>**Must home axis first</code> при парковке** — расширение двигает слайдер
+  напрямую; оси должны быть захомлены, либо вызов идёт из <code>homing_override</code>.</li>
+</ol>
+<hr />
+<h2 id="_15">Лицензия<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
+<p>GNU GPLv3 (как у Klipper).</p>
+
+              
+            </article>
+          </div>
+        </div>
+        
+          <a href="#" class="md-top md-icon" data-md-component="top" data-md-state="hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"/></svg>
+            Back to top
+          </a>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.top", "search.suggest", "search.highlight", "search.share"], "translations": {"clipboard.copy": "Copy to clipboard", "clipboard.copied": "Copied to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.placeholder": "Search", "search.result.placeholder": "Type to start searching", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.term.missing": "Missing", "select.version.title": "Select version"}, "search": "../assets/javascripts/workers/search.0bbba5b5.min.js"}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.e1a181d9.min.js"></script>
+      
+    
+  </body>
+</html>
