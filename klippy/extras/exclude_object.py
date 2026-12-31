@@ -58,6 +58,22 @@ class ExcludeObject:
 
     def _handle_connect(self):
         self.toolhead = self.printer.lookup_object('toolhead')
+        self.printer.register_event_handler(
+            "extruder:activate_extruder", self._handle_activate_extruder)
+
+    def _handle_activate_extruder(self):
+        # E maxima are stored once for the whole transform, while each
+        # extruder keeps its own offset.  After a tool change the new
+        # extruder's E starts near zero, so the previous tool's maxima
+        # must not be reused when leaving an excluded object.
+        if self.next_transform is None:
+            return
+        self.get_position()
+        self.last_position_extruded[3] = self.last_position[3]
+        self.last_position_excluded[3] = self.last_position[3]
+        self.max_position_extruded = self.last_position[3]
+        self.max_position_excluded = self.last_position[3]
+        self.extruder_adj = 0.
 
     def _unregister_transform(self):
         if self.next_transform:
